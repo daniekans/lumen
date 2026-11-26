@@ -35,9 +35,9 @@ Phase 2's task trackers are in [HISTORY.md](HISTORY.md). 2D closed on
 Storage and file formats). Content units continue after it as ongoing work, in the suggested order
 of `LEARNING_PLATFORM.md`, alongside the numbered phases.
 
-**Suggested next session:** Calculus 1: Integrals, the owner's review of the unit plan (drafted
-2026-11-26 in `plans/calculus.md`, four open questions at its end). After approval, build batch 1
-(items 1 to 4). Linear Algebra: Determinants is done (approved 2026-11-26).
+**Suggested next session:** Calculus 1: Integrals, batch 1 (items 1 to 4, with `sumOfPowers`,
+`accumulate`, `SignedArea` and the stacked graphs). The unit plan in `plans/calculus.md` was
+approved as drafted on 2026-11-26. Linear Algebra: Determinants is done (approved 2026-11-26).
 
 ### Phase 3: Explore page
 

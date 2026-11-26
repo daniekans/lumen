@@ -530,7 +530,8 @@ Notes. Existing terms: `maximum-minimum` (absolute extremes, Functions) and
 
 ## Integrals unit plan
 
-Drafted on 2026-11-26 for the owner's review (open questions at the end). Folder
+Drafted on 2026-11-26 and approved by the owner the same day as drafted (review decisions at the
+end). Folder
 `src/content/mathematics/calculus-1/integrals/`. Core unit, 12 items in three batches: the
 outline's 11 plus one exploration, `antiderivatives` (open question 1). The thread: a total is a
 limit of sums of small pieces $f(x)\,\Delta x$; read as a function of its upper end, that total
@@ -658,7 +659,9 @@ returning one antiderivative without $+ C$, which the text points out).
 graphs). 2: items 5 to 8. 3: items 9 to 12, then the self-review of the whole unit. Each batch is
 one session.
 
-**Open questions for the review.**
+**Review decisions (2026-11-26).** The owner kept every question as drafted: twelve items, the
+legacy `riemann-sums` revised with two added steps, the sum formulas proved in item 2, and the
+Gini coefficient in item 10. The questions as asked:
 
 1. **Twelve items.** `antiderivatives` is its own exploration between the two parts of the
    fundamental theorem, so the family $F + C$, the table and motion backward get a picture before
