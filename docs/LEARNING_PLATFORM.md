@@ -41,10 +41,11 @@ unit can be picked out of order.
     `plans/probability.md`; the course starts after Calculus 1 Integrals)
 15. Calculus 1: Applications of derivatives (done; batches 1 to 3 approved 2026-11-18 and
     2026-11-19, gap 3 of the self-review, a loan's interest rate by Newton, built 2026-11-19)
-16. Linear Algebra: Determinants (unit plan approved 2026-11-19 in `plans/linear-algebra.md`;
-    batches 1 and 2, items 1 to 6, approved 2026-11-19; batch 3, items 7 to 9, and the unit's
-    self-review built 2026-11-19 for review)
-17. Calculus 1: Integrals (unit plan, then batches; the legacy `riemann-sums` is item 1)
+16. Linear Algebra: Determinants (done; unit plan approved 2026-11-19 in
+    `plans/linear-algebra.md`; batches 1 and 2 approved 2026-11-19; batch 3 and the unit's
+    self-review approved 2026-11-26 without changes)
+17. Calculus 1: Integrals (unit plan drafted 2026-11-26 in `plans/calculus.md`, for the owner's
+    review; then three batches; the legacy `riemann-sums` is item 1)
 18. Probability: Probability foundations (unit plan, then batches; batch 1 builds the new kit
     pieces for simulation on the stage)
 19. Outline Machine Learning (after Probability foundations)

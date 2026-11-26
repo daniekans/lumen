@@ -96,7 +96,7 @@ Trigonometry (refresher) comes before Derivatives, as in the suggested order.
 | 10  | practice-lhopital-and-newton | P    | Indeterminate forms, Newton steps                                                            |          |
 | 11  | checkpoint                   | C    | All of the above plus a proof (MVT consequence)                                              |          |
 
-**4. Integrals** (11 items; legacy item 1)
+**4. Integrals** (11 items; legacy item 1; the unit plan below is current, 12 items)
 
 | #   | Item                             | Kind | Content                                                                          | Threads |
 | --- | -------------------------------- | ---- | -------------------------------------------------------------------------------- | ------- |
@@ -527,3 +527,149 @@ Notes. Existing terms: `maximum-minimum` (absolute extremes, Functions) and
 `linearization` (item 1); `local-extremum`, `critical-point`, `fermats-theorem`,
 `first-derivative-test`, `extreme-value-theorem` (item 2); `rolles-theorem`, `mean-value-theorem`
 (item 3); `concavity`, `inflection-point`, `second-derivative-test` (item 4).
+
+## Integrals unit plan
+
+Drafted on 2026-11-26 for the owner's review (open questions at the end). Folder
+`src/content/mathematics/calculus-1/integrals/`. Core unit, 12 items in three batches: the
+outline's 11 plus one exploration, `antiderivatives` (open question 1). The thread: a total is a
+limit of sums of small pieces $f(x)\,\Delta x$; read as a function of its upper end, that total
+grows at rate $f$, so totals come from antiderivatives (the fundamental theorem), and the same
+idea measures net change, averages and areas between curves. It closes two promises made earlier:
+`motion` (from acceleration back to velocity and position) and `mean-value-theorem` (antiderivatives
+differ by a constant, $+ C$). Every practice answer is verified by a different route: definite
+integrals by numerical integration (`integrate`), antiderivatives by numerical derivatives at
+sampled points, areas by integrating $\lvert f - g \rvert$ numerically.
+
+Colors: the integrand $f$ blue, strips and slices yellow (as in the legacy `riemann-sums`), the
+exact area teal, area below the axis red with a $-$ label (sign never by color alone), the
+accumulation function $A$ and antiderivatives $F$ green, the $u$-axis of a substitution purple.
+
+**Threads.**
+
+- **Leibniz notation (Lz).** Item 1: $\int$ is a long S for "sum" and $dx$ comes from $\Delta x$;
+  $\int_a^b f(x)\,dx$ is one symbol for the limit, read as "add the pieces $f(x)\,dx$". Item 3:
+  the variable of integration is a dummy ($\int_a^x f(t)\,dt$, the letter does not matter, the
+  bound $x$ does), and $dA = f(x)\,dx$ is the differential of Applications item 1 applied to $A$.
+  Item 5: the indefinite integral $\int f(x)\,dx$ names the family of antiderivatives, and the
+  fundamental theorem is why the same sign serves both meanings (an added view, nothing taken
+  back). Item 7: $du = g'(x)\,dx$ is the differential in $x$; Leibniz notation makes substitution
+  look like algebra on differentials, and the substitution theorem (the chain rule read backward)
+  is what makes that algebra valid. Item 10, the choice of variable: slices in $x$ give
+  $dA = (\text{top} - \text{bottom})\,dx$, slices in $y$ give $dA = (\text{right} -
+  \text{left})\,dy$, and each item says why it picked its variable.
+- **Limits (Lim).** The integral is a limit of sums (items 1 and 2: exact values from
+  $\sum k$, $\sum k^2$, $\sum k^3$ and $n \to \infty$); the proof of the fundamental theorem is a
+  squeeze on $\frac{A(x + h) - A(x)}{h}$ (item 3); the average value is the limit of the mean of
+  $n$ equally spaced samples (item 9).
+- **Linear approximation (Lin).** Item 3: $A(x + h) - A(x) \approx f(x)\,h$, so the best linear fit
+  of $A$ at $x$ has slope $f(x)$; that is the fundamental theorem seen as a linearization.
+  Item 1 states the error rates of the rules (left and right like $\frac{1}{n}$, midpoint and
+  trapezoid like $\frac{1}{n^2}$) with their condition ($f''$ continuous) and says the proofs come
+  in Calculus 2 (Numerical integration).
+
+**Rules stated with their conditions.**
+
+- Integrable (item 2): a function continuous on $[a, b]$, or bounded with finitely many jumps, has
+  an integral, and every choice of sample points and of strip widths (as long as the widest strip
+  shrinks to $0$) gives the same limit. Stated; the proof needs the completeness of the real
+  numbers and belongs to a later analysis course, said so (as the extreme value theorem did). A
+  function that jumps everywhere (1 on rationals, 0 elsewhere) has no Riemann integral: one
+  sentence, so "every function has an area" is never implied.
+- Fundamental theorem, part 1 (item 3): if $f$ is continuous on an interval containing $a$, then
+  $A(x) = \int_a^x f(t)\,dt$ is differentiable with $A'(x) = f(x)$. At a jump of $f$, $A$ has a
+  corner (shown), so the condition matters.
+- Antiderivatives (item 4): on an interval, two antiderivatives differ by a constant (the MVT
+  corollary); on a domain made of several intervals each piece has its own constant
+  ($\ln\lvert x \rvert$, the example `mean-value-theorem` already gives with $\frac{1}{x}$). The
+  power rule holds for $n \ne -1$; $n = -1$ gives $\ln\lvert x \rvert$.
+- Fundamental theorem, part 2 (item 5): if $f$ is continuous on $[a, b]$ and $F' = f$ there, then
+  $\int_a^b f = F(b) - F(a)$, proved from part 1 and the MVT corollary. The trap
+  $\int_{-1}^{1} \frac{1}{x^2}\,dx$: the formula gives $-2$ for a positive integrand, because
+  $\frac{1}{x^2}$ is not continuous (not even bounded) on $[-1, 1]$; such integrals are improper
+  integrals, Calculus 2, said so.
+- Substitution (item 7): $\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du$ when $g'$ is
+  continuous on $[a, b]$ and $f$ is continuous on the values of $g$; $g$ need not be one-to-one
+  (shown with a $g$ that turns back). Symmetry: odd integrands on $[-a, a]$ give $0$, even ones
+  twice the half, both by $u = -x$.
+- Net change (item 9): $\int_a^b F'(x)\,dx = F(b) - F(a)$ when $F'$ is continuous. Distance is
+  $\int \lvert v \rvert\,dt$, displacement $\int v\,dt$. The mean value theorem for integrals needs
+  $f$ continuous; proved from the extreme value theorem and the intermediate value theorem.
+- Area between curves (item 10): the area is $\int_a^b \lvert f - g \rvert\,dx$; where the curves
+  cross, split the interval, or the signed parts cancel.
+
+**Real scenarios** (only where they add meaning):
+
+- Item 1: a car's distance from speedometer readings taken every minute (km/h times hours gives
+  km); `np.trapezoid` on sampled sensor data in `code.mdx`.
+- Item 2: net water flow into a tank in liters, a negative rate when it drains (signed area with
+  units).
+- Item 3: water stored in a reservoir from its inflow rate; cumulative cases of the logistic
+  outbreak of Applications item 4, now built from new cases per day. A preview: in Probability
+  the cumulative distribution function is an accumulation function of a density.
+- Item 4: motion backward, closing the promise in `motion`: $a = -9.8$ gives $v = v_0 - 9.8t$ and
+  $s = s_0 + v_0t - 4.9t^2$, the constants fixed by the initial values.
+- Item 5: none needed beyond evaluation; the trap is the point.
+- Item 7: a change of units is a substitution: a rate in liters per minute integrated over hours
+  ($u = 60t$ stretches the axis, the total is the same). The density $x e^{-x^2/2}$ (a preview of
+  Probability) as an exact integral.
+- Item 9: an elevator's displacement against the distance it travels; energy in kWh from a power
+  curve in kW (an electricity bill); a day's average temperature from a temperature curve, against
+  the mean of hourly readings.
+- Item 10: the Lorenz curve and the Gini coefficient (twice the area between $y = x$ and the curve,
+  a data link: income inequality, also used for model evaluation in ML); a region bounded by
+  $x = y^2$ where slices in $y$ are simpler.
+- Practice: trips, tanks, energy, elevators, Gini, temperatures; the rest plain math.
+
+Skills: `riemann-sums` (kept id), `definite-integral`, `antiderivatives`, `fundamental-theorem`,
+`substitution`, `net-change-and-average`, `area-between-curves`. Terms (the glossary has
+`riemann-sum`, `definite-integral`, `differential`, `leibniz-notation`, `velocity`; they are
+linked, and `definite-integral` gets the conditions of item 2): `sigma-notation`, `integrand`,
+`signed-area`, `integrable`, `accumulation-function`, `variable-of-integration`,
+`fundamental-theorem-of-calculus`, `antiderivative`, `indefinite-integral`, `initial-value`,
+`substitution-rule`, `net-change-theorem`, `average-value`, `mean-value-theorem-for-integrals`,
+`lorenz-curve`, `gini-coefficient`.
+
+Library and kit. `src/lib/math/calculus.ts` has `riemannPieces`, `riemannSum` and `integrate`
+(Simpson). Added: `sumOfPowers(n, p)` (exact, $p \le 3$) and `accumulate(f, a, xs)` (values of
+$A$ on a grid), with tests against brute-force sums and `integrate`. Kit: a filled region between
+two functions or a function and the axis, with the part below drawn in the negative color
+(`SignedArea` in `math-plot`, reusing `Band` if it fits), and two graphs stacked on one stage
+($f$ above, $A$ below, sharing the $x$-axis) through `plotBox`. Every exploration and lesson gets
+a `code.mdx` (NumPy for sums and `np.trapezoid`, SymPy for exact integrals and `integrate(f, x)`
+returning one antiderivative without $+ C$, which the text points out).
+
+| #   | Item                             | Kind       | Skills                                                  | Content                                                                                                                                                                                                                                                                                                                       | Status |
+| --- | -------------------------------- | ---------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 1   | riemann-sums (legacy)            | explore    | riemann-sums                                            | Revised, visual kept: sigma notation with the strips indexed; sample points and the four rules; error rates with their condition; the trip from speed samples; the limit and the notation $\int_a^b f(x)\,dx$ (S for sum, $dx$ from $\Delta x$)                                                                               | idea   |
+| 2   | definite-integral                | lesson     | definite-integral                                       | Signed area (below the axis counts negative); integrable functions, unequal strips; $\int_0^b x\,dx$ and $\int_0^b x^2\,dx = \frac{b^3}{3}$ from $\sum k$ and $\sum k^2$ (pictures of the sums); linearity, adding intervals, reversed bounds, bounds $m(b - a) \le \int \le M(b - a)$; areas from geometry; the tank; checks | idea   |
+| 3   | accumulation-functions           | explore    | fundamental-theorem                                     | $A(x) = \int_a^x f(t)\,dt$ with a draggable $x$ and $A$ drawn below; $A$ falls where $f < 0$; the strip $f(x)\,h$ and the squeeze, so $A' = f$ (FTC part 1); a jump in $f$ gives a corner in $A$; moving $a$ shifts $A$; $\int_a^{g(x)}$ and the chain rule; the reservoir, cumulative cases                                  | idea   |
+| 4   | antiderivatives                  | explore    | antiderivatives                                         | The family $F + C$ as vertical shifts with equal slopes; one initial value picks one curve; $\ln\lvert x \rvert$ with two constants; the table from the derivative rules (power for $n \ne -1$, $\frac{1}{x}$, $e^x$, $\sin$, $\cos$, $\sec^2$, $\frac{1}{1 + x^2}$); motion from $a$ to $v$ to $s$                           | idea   |
+| 5   | fundamental-theorem              | lesson     | fundamental-theorem, antiderivatives                    | FTC part 2 proved from part 1; $[F]_a^b$; the indefinite integral and why one sign serves both; areas by evaluation (the sum work of item 2 in one line); the $\frac{1}{x^2}$ trap; $\frac{d}{dx}\int_{g(x)}^{h(x)} f$; checks                                                                                                | idea   |
+| 6   | practice-antiderivatives-and-ftc | practice   | definite-integral, antiderivatives, fundamental-theorem | Riemann sums from a table, sums to limits, signed areas from geometry, properties, antiderivatives, initial value problems (motion), definite integrals, derivatives of accumulation functions, when FTC does not apply (choice), a self-graded proof ($\frac{d}{dx}\int_a^{g(x)} f = f(g(x))\,g'(x)$)                        | idea   |
+| 7   | substitution                     | explore    | substitution                                            | The chain rule backward; the $x$-axis mapped onto the $u$-axis, a strip of width $dx$ onto one of width $du = g'(x)\,dx$; new bounds for definite integrals; a $g$ that turns back; odd and even integrands; units changed by $u = 60t$; when no substitution works ($e^{-x^2}$)                                              | idea   |
+| 8   | practice-substitution            | practice   | substitution                                            | Indefinite and definite substitution (powers, exponentials, trig, logarithms), choosing $u$, symmetry, units, a self-graded proof (odd integrand on $[-a, a]$ gives $0$)                                                                                                                                                      | idea   |
+| 9   | net-change-and-average-value     | lesson     | net-change-and-average                                  | Net change $\int F' = F(b) - F(a)$; displacement against distance $\int \lvert v \rvert$ (the elevator); kWh from kW; average value as the limit of sample means; MVT for integrals proved; temperatures; checks                                                                                                              | idea   |
+| 10  | area-between-curves              | explore    | area-between-curves                                     | Slices $dA = (f - g)\,dx$; curves that cross (split, or signed parts cancel); slices in $y$ for $x = y^2$ and why that variable; the Lorenz curve and the Gini coefficient                                                                                                                                                    | idea   |
+| 11  | practice-applying-integrals      | practice   | net-change-and-average, area-between-curves             | Displacement and distance, net change in context (tanks, energy), average value and the MVT $c$, areas in $x$ and in $y$, crossing curves, a Gini coefficient, a self-graded proof (MVT for integrals)                                                                                                                        | idea   |
+| 12  | checkpoint                       | checkpoint | all                                                     | Generators from items 6, 8 and 11, plus a self-graded proof: FTC part 2 from part 1 (with the MVT corollary)                                                                                                                                                                                                                  | idea   |
+
+**Batches.** 1: items 1 to 4 (with `sumOfPowers`, `accumulate`, `SignedArea` and the stacked
+graphs). 2: items 5 to 8. 3: items 9 to 12, then the self-review of the whole unit. Each batch is
+one session.
+
+**Open questions for the review.**
+
+1. **Twelve items.** `antiderivatives` is its own exploration between the two parts of the
+   fundamental theorem, so the family $F + C$, the table and motion backward get a picture before
+   FTC part 2 uses them. The alternative is the outline's 11, with antiderivatives inside
+   `fundamental-theorem`. Recommended: 12.
+2. **The legacy `riemann-sums`.** Keep its four steps and visual, add a step for sigma notation and
+   one for the trip from speed samples, and revise the explanation (notation, conditions, error
+   rates). Recommended as drafted.
+3. **Sum formulas.** $\sum k$, $\sum k^2$ and $\sum k^3$ are proved with pictures in item 2
+   (staircase, pyramid, the square of $\sum k$) and used once for exact areas; after FTC they are
+   not needed again. Recommended: keep them (the limit of sums is the definition; one exact
+   computation makes it concrete).
+4. **Gini in item 10.** The Lorenz curve is a data and ML link (Gini impurity is a different
+   quantity, said so to avoid the mix-up). Recommended: keep it.

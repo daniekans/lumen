@@ -35,10 +35,9 @@ Phase 2's task trackers are in [HISTORY.md](HISTORY.md). 2D closed on
 Storage and file formats). Content units continue after it as ongoing work, in the suggested order
 of `LEARNING_PLATFORM.md`, alongside the numbered phases.
 
-**Suggested next session:** Linear Algebra: Determinants, the owner's review of batch 3
-(`cross-product`, `practice-volume-and-cross`, `checkpoint`, built 2026-11-19) and of the unit's
-self-review (notes in `plans/linear-algebra.md`). After approval the unit is done; the next step is
-Calculus 1: Integrals (unit plan first).
+**Suggested next session:** Calculus 1: Integrals, the owner's review of the unit plan (drafted
+2026-11-26 in `plans/calculus.md`, four open questions at its end). After approval, build batch 1
+(items 1 to 4). Linear Algebra: Determinants is done (approved 2026-11-26).
 
 ### Phase 3: Explore page
 
