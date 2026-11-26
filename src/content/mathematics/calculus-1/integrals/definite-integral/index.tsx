@@ -8,7 +8,7 @@ import {
   sumOfPowers,
   type Vec2,
 } from '@/lib/math'
-import { alpha, vc } from '@/styles/viz-colors'
+import { vc } from '@/styles/viz-colors'
 import { Button, Divider } from '@/ui/atoms'
 import { LabeledSlider, Readout, ReadoutPanel } from '@/ui/molecules'
 import {
@@ -22,6 +22,7 @@ import {
   Segment,
   SignedArea,
   Stage,
+  Strips,
   useAnimatedValue,
   useSequence,
   useStepEffect,
@@ -59,43 +60,6 @@ const VIEWS: Record<string, View> = {
   properties: [-0.4, 6.4, -0.7, 3.2],
   bounds: [-0.4, 6.4, -0.7, 3.2],
   geometry: [-4, 4, -0.9, 3.6],
-}
-
-/** Strips with given edges and heights, drawn as closed paths. */
-function Strips({
-  edges,
-  heights,
-  color = vc.yellow,
-  fill = 0.16,
-  dash,
-}: {
-  edges: readonly number[]
-  heights: readonly number[]
-  color?: string
-  fill?: number
-  dash?: string
-}) {
-  const width = edges.length > 24 ? 0.75 : 1.25
-  return (
-    <>
-      {heights.map((h, k) => (
-        <Path
-          key={k}
-          points={[
-            [edges[k]!, 0],
-            [edges[k]!, h],
-            [edges[k + 1]!, h],
-            [edges[k + 1]!, 0],
-          ]}
-          closed
-          color={color}
-          width={width}
-          dash={dash}
-          fill={alpha(color, fill)}
-        />
-      ))}
-    </>
-  )
 }
 
 /** A random partition of [a, b] into n strips (widths vary up to about 4 to 1) and sample points. */

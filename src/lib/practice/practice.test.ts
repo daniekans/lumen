@@ -42,6 +42,19 @@ describe('checkAnswer', () => {
     )
   })
 
+  it('accepts antiderivatives up to a constant when asked', () => {
+    const a = { kind: 'expression', tex: '\\frac{x^3}{3}-x', upToConstant: true } as const
+    for (const s of ['\\frac{x^3}{3}-x', '\\frac{x^3}{3}-x+C', '\\frac{x^3-3x+6}{3}'])
+      expect(checkAnswer(a, tex(s)).verdict).toBe('correct')
+    for (const s of ['x^3-x', '\\frac{x^3}{3}-x+Cx', '\\frac{x^3}{3}'])
+      expect(checkAnswer(a, tex(s)).verdict).toBe('incorrect')
+    expect(checkAnswer({ kind: 'expression', tex: 'x^2' }, tex('x^2+1')).verdict).toBe('incorrect')
+    expect(checkAnswer(a, tex('\\frac{t^3}{3}')).issue).toEqual({
+      kind: 'unknown-variable',
+      allowed: ['x', 'C'],
+    })
+  })
+
   it('flags variables that do not belong in the answer', () => {
     const r = checkAnswer({ kind: 'expression', tex: '2x' }, tex('2y'))
     expect(r.verdict).toBe('incorrect')

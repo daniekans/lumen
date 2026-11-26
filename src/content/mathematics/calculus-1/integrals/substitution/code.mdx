@@ -1,0 +1,124 @@
+SymPy substitutes with `subs` and integrates with `integrate`; NumPy checks totals on sampled data
+with `np.trapezoid`. The blocks follow the running example $x e^{-x^2/2}$ with $u = \frac{x^2}{2}$.
+
+## The chain rule backward
+
+The integral in $x$ and the one in $u$, then $u$ replaced by $g(x)$; differentiating gives the
+integrand back:
+
+```python title="chain.py" step=chain colors="u=purple" check
+import numpy as np
+import sympy as sp
+
+x, u, b = sp.symbols("x u b", real=True)
+g = x**2 / 2
+F_u = sp.integrate(sp.exp(-u), u)
+F_x = F_u.subs(u, g)
+print(F_u, "|", F_x)
+print(sp.diff(F_x, x))
+```
+
+```output
+-exp(-u) | -exp(-x**2/2)
+x*exp(-x**2/2)
+```
+
+## A strip and its image
+
+The upper strip from $x$ to $x + dx$ and its image from $g(x)$ to $g(x + dx)$ have exactly the
+same area:
+
+```python title="strip.py" step=strip colors="u=purple" check
+h = x * sp.exp(-(x**2) / 2)
+x0, dx = sp.Rational(6, 5), sp.Rational(3, 10)
+upper = sp.integrate(h, (x, x0, x0 + dx))
+lower = sp.integrate(sp.exp(-u), (u, g.subs(x, x0), g.subs(x, x0 + dx)))
+print(sp.simplify(upper - lower), sp.N(upper, 6))
+```
+
+```output
+0 0.162100
+```
+
+## New bounds
+
+With the bounds moved to $g(0)$ and $g(b)$, the integral in $u$ needs no return to $x$:
+
+```python title="bounds.py" step=bounds colors="u=purple" check
+print(sp.integrate(h, (x, 0, b)))
+print(sp.integrate(sp.exp(-u), (u, 0, g.subs(x, b))))
+```
+
+```output
+1 - exp(-b**2/2)
+1 - exp(-b**2/2)
+```
+
+## A substitution that turns back
+
+On $[-1, 2]$, $g$ falls and then rises. The rule still holds with the bounds $g(-1)$ and $g(2)$:
+
+```python title="turn_back.py" step=turn-back colors="u=purple" check
+lhs = sp.integrate(h, (x, -1, 2))
+rhs = sp.integrate(sp.exp(-u), (u, g.subs(x, -1), g.subs(x, 2)))
+print(lhs, "|", rhs)
+```
+
+```output
+-exp(-2) + exp(-1/2) | -exp(-2) + exp(-1/2)
+```
+
+## Odd and even integrands
+
+`subs(x, -x)` tests the symmetry; the integrals on $[-a, a]$ follow it:
+
+```python title="symmetry.py" step=symmetry check
+a = sp.symbols("a", positive=True)
+odd, even = h, sp.exp(-(x**2) / 2)
+print(sp.simplify(odd.subs(x, -x) + odd), sp.simplify(even.subs(x, -x) - even))
+print(sp.integrate(odd, (x, -a, a)))
+print(sp.integrate(x**3 * sp.cos(x), (x, -sp.pi, sp.pi)))
+```
+
+```output
+0 0
+0
+0
+```
+
+## A change of units
+
+The same flow, sampled every minute and every hour fraction. The rate per hour is $60$ times the
+rate per minute, and both totals are $2400$ liters:
+
+```python title="units.py" step=units colors="u=purple" check
+def r(u_min):  # liters per minute
+    return 20 + 10 * np.sin(2 * np.pi * u_min / 120)
+
+u_min = np.linspace(0, 120, 121)
+t_h = u_min / 60  # u = 60t
+print(np.trapezoid(r(u_min), u_min))
+print(np.trapezoid(60 * r(60 * t_h), t_h))
+```
+
+```output
+2400.0
+2400.0
+```
+
+## When no substitution works
+
+With the factor $x$, SymPy finds an elementary antiderivative. Without it, the answer is `erf`, a
+function defined by this very integral; its value at $\infty$ is $\frac{\sqrt{\pi}}{2}$:
+
+```python title="no_formula.py" step=no-formula colors="u=purple" check
+print(sp.integrate(x * sp.exp(-(x**2)), x))
+print(sp.integrate(sp.exp(-(x**2)), x))
+print(sp.integrate(sp.exp(-(x**2)), (x, 0, sp.oo)))
+```
+
+```output
+-exp(-x**2)/2
+sqrt(pi)*erf(x)/2
+sqrt(pi)/2
+```

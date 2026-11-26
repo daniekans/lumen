@@ -1,0 +1,20 @@
+These problems use the item [Substitution](/mathematics/calculus-1/integrals/substitution).
+
+## Indefinite integrals
+
+1. Find an inner function $u = g(x)$ whose derivative appears as a factor, up to a constant.
+2. Write $du = g'(x)\,dx$ and replace every $x$: what remains must be a function of $u$ alone.
+   A constant factor is fixed by dividing ($x\,dx = \frac{1}{2}\,du$ when $u = x^2$).
+3. Integrate in $u$, then write the result in $x$. Type the answer with or without $+ C$.
+4. Check by differentiating: the chain rule must give back the integrand.
+
+Linear insides are the simplest case: $\int f(mx + c)\,dx = \frac{1}{m}F(mx + c) + C$.
+
+## Definite integrals
+
+- With the <Term id="substitution-rule">substitution rule</Term>, change the bounds too: $x = a$
+  becomes $u = g(a)$. There is no need to return to $x$.
+- Odd integrands on $[-a, a]$ give $0$; even ones give twice the integral on $[0, a]$. Split a sum
+  into its odd and even parts first.
+- A change of units is a linear substitution: $u = 60t$ turns minutes into hours, and
+  $du = 60\,dt$ turns a rate per minute into a rate per hour.

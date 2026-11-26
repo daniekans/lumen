@@ -133,6 +133,9 @@ Practice and checkpoint items have a `problems.ts` instead of `index.tsx`. Each 
   naturally for any random values;
 - stores its parameters in `data`, so `problems.test.ts` can verify the answer with an independent
   computation (for example `derivative` from `src/lib/math`).
+- for an indefinite integral, uses an `expression` answer with `upToConstant: true`: any
+  antiderivative is accepted, with or without $+ C$. Give `ranges` inside one interval of the
+  domain (each interval may have its own constant).
 
 A checkpoint usually imports the unit's practice generators and adds a few problems of its own,
 including `self` graded ones for proofs. Set `problemCount` in its meta.

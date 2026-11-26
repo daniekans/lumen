@@ -30,30 +30,43 @@ const close = (a: number, b: number, tolerance?: number) =>
 
 /**
  * Two expressions are equivalent when they agree at enough random points of their common domain.
- * Points where either side is undefined (division by zero, log of a negative) are skipped.
+ * Points where either side is undefined (division by zero, log of a negative) are skipped. With
+ * `upToConstant`, they must differ by the same constant at every point instead, and `given` may
+ * name that constant C (read as 0).
  */
 export const equivalent = (
   expected: Node,
   given: Node,
   ranges: Readonly<Record<string, readonly [number, number]>> = {},
+  upToConstant = false,
 ): boolean | 'unknown-variable' => {
   // Variables of the expected answer, plus any declared in `ranges` (e.g. when the answer is a
   // constant but an equivalent form may still mention x).
   const vars = [...new Set([...variablesOf(expected), ...Object.keys(ranges)])]
-  if ([...variablesOf(given)].some((v) => !vars.includes(v))) return 'unknown-variable'
+  const extra = upToConstant && !vars.includes('C') ? ['C'] : []
+  if ([...variablesOf(given)].some((v) => !vars.includes(v) && !extra.includes(v)))
+    return 'unknown-variable'
   const rng = createRng(1234)
+  const namesC = extra.length > 0 && variablesOf(given).has('C')
+  const apart = (u: number, v: number) => Math.abs(u - v) > 1e-6 * Math.max(1, Math.abs(u))
   let agreed = 0
+  let offset: number | undefined
+  let stepC: number | undefined
   for (let i = 0; i < 60 && agreed < 8; i++) {
-    const point = Object.fromEntries(
+    const point: Record<string, number> = Object.fromEntries(
       vars.map((v) => {
         const [lo, hi] = ranges[v] ?? [-3, 3]
         return [v, rng.float(lo, hi)]
       }),
     )
     const a = value(expected, point)
-    const b = value(given, point)
-    if (a === undefined || b === undefined) continue
-    if (Math.abs(a - b) > 1e-6 * Math.max(1, Math.abs(a))) return false
+    const b = value(given, extra.length ? { ...point, C: 0 } : point)
+    // C must enter as a constant: changing it shifts the answer by the same amount everywhere.
+    const b1 = namesC ? value(given, { ...point, C: 1 }) : b
+    if (a === undefined || b === undefined || b1 === undefined) continue
+    offset ??= upToConstant ? b - a : 0
+    stepC ??= b1 - b
+    if (apart(a + offset, b) || apart(stepC, b1 - b)) return false
     agreed++
   }
   return agreed >= 5
@@ -180,10 +193,14 @@ export const checkAnswer = (answer: Answer, response: Response): CheckResult => 
       if (!expected) throw new Error(`Invalid expected answer: ${answer.tex}`)
       const given = parse(stripLhs(response.tex))
       if (!given) return unreadable
-      const result = equivalent(expected, given, answer.ranges)
+      const result = equivalent(expected, given, answer.ranges, answer.upToConstant)
       if (result === 'unknown-variable') {
         const allowed = [
-          ...new Set([...variablesOf(expected), ...Object.keys(answer.ranges ?? {})]),
+          ...new Set([
+            ...variablesOf(expected),
+            ...Object.keys(answer.ranges ?? {}),
+            ...(answer.upToConstant ? ['C'] : []),
+          ]),
         ]
         return {
           verdict: 'incorrect',

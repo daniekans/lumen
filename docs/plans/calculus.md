@@ -646,10 +646,10 @@ returning one antiderivative without $+ C$, which the text points out).
 | 2   | definite-integral                | lesson     | definite-integral                                       | Signed area (below the axis counts negative); integrable functions, unequal strips; $\int_0^b x\,dx$ and $\int_0^b x^2\,dx = \frac{b^3}{3}$ from $\sum k$ and $\sum k^2$ (pictures of the sums); linearity, adding intervals, reversed bounds, bounds $m(b - a) \le \int \le M(b - a)$; areas from geometry; the tank; checks | built  |
 | 3   | accumulation-functions           | explore    | fundamental-theorem                                     | $A(x) = \int_a^x f(t)\,dt$ with a draggable $x$ and $A$ drawn below; $A$ falls where $f < 0$; the strip $f(x)\,h$ and the squeeze, so $A' = f$ (FTC part 1); a jump in $f$ gives a corner in $A$; moving $a$ shifts $A$; $\int_a^{g(x)}$ and the chain rule; the reservoir, cumulative cases                                  | built  |
 | 4   | antiderivatives                  | explore    | antiderivatives                                         | The family $F + C$ as vertical shifts with equal slopes; one initial value picks one curve; $\ln\lvert x \rvert$ with two constants; the table from the derivative rules (power for $n \ne -1$, $\frac{1}{x}$, $e^x$, $\sin$, $\cos$, $\sec^2$, $\frac{1}{1 + x^2}$); motion from $a$ to $v$ to $s$                           | built  |
-| 5   | fundamental-theorem              | lesson     | fundamental-theorem, antiderivatives                    | FTC part 2 proved from part 1; $[F]_a^b$; the indefinite integral and why one sign serves both; areas by evaluation (the sum work of item 2 in one line); the $\frac{1}{x^2}$ trap; $\frac{d}{dx}\int_{g(x)}^{h(x)} f$; checks                                                                                                | idea   |
-| 6   | practice-antiderivatives-and-ftc | practice   | definite-integral, antiderivatives, fundamental-theorem | Riemann sums from a table, sums to limits, signed areas from geometry, properties, antiderivatives, initial value problems (motion), definite integrals, derivatives of accumulation functions, when FTC does not apply (choice), a self-graded proof ($\frac{d}{dx}\int_a^{g(x)} f = f(g(x))\,g'(x)$)                        | idea   |
-| 7   | substitution                     | explore    | substitution                                            | The chain rule backward; the $x$-axis mapped onto the $u$-axis, a strip of width $dx$ onto one of width $du = g'(x)\,dx$; new bounds for definite integrals; a $g$ that turns back; odd and even integrands; units changed by $u = 60t$; when no substitution works ($e^{-x^2}$)                                              | idea   |
-| 8   | practice-substitution            | practice   | substitution                                            | Indefinite and definite substitution (powers, exponentials, trig, logarithms), choosing $u$, symmetry, units, a self-graded proof (odd integrand on $[-a, a]$ gives $0$)                                                                                                                                                      | idea   |
+| 5   | fundamental-theorem              | lesson     | fundamental-theorem, antiderivatives                    | FTC part 2 proved from part 1; $[F]_a^b$; the indefinite integral and why one sign serves both; areas by evaluation (the sum work of item 2 in one line); the $\frac{1}{x^2}$ trap; $\frac{d}{dx}\int_{g(x)}^{h(x)} f$; checks                                                                                                | built  |
+| 6   | practice-antiderivatives-and-ftc | practice   | definite-integral, antiderivatives, fundamental-theorem | Riemann sums from a table, sums to limits, signed areas from geometry, properties, antiderivatives, initial value problems (motion), definite integrals, derivatives of accumulation functions, when FTC does not apply (choice), a self-graded proof ($\frac{d}{dx}\int_a^{g(x)} f = f(g(x))\,g'(x)$)                        | built  |
+| 7   | substitution                     | explore    | substitution                                            | The chain rule backward; the $x$-axis mapped onto the $u$-axis, a strip of width $dx$ onto one of width $du = g'(x)\,dx$; new bounds for definite integrals; a $g$ that turns back; odd and even integrands; units changed by $u = 60t$; when no substitution works ($e^{-x^2}$)                                              | built  |
+| 8   | practice-substitution            | practice   | substitution                                            | Indefinite and definite substitution (powers, exponentials, trig, logarithms), choosing $u$, symmetry, units, a self-graded proof (odd integrand on $[-a, a]$ gives $0$)                                                                                                                                                      | built  |
 | 9   | net-change-and-average-value     | lesson     | net-change-and-average                                  | Net change $\int F' = F(b) - F(a)$; displacement against distance $\int \lvert v \rvert$ (the elevator); kWh from kW; average value as the limit of sample means; MVT for integrals proved; temperatures; checks                                                                                                              | idea   |
 | 10  | area-between-curves              | explore    | area-between-curves                                     | Slices $dA = (f - g)\,dx$; curves that cross (split, or signed parts cancel); slices in $y$ for $x = y^2$ and why that variable; the Lorenz curve and the Gini coefficient                                                                                                                                                    | idea   |
 | 11  | practice-applying-integrals      | practice   | net-change-and-average, area-between-curves             | Displacement and distance, net change in context (tanks, energy), average value and the MVT $c$, areas in $x$ and in $y$, crossing curves, a Gini coefficient, a self-graded proof (MVT for integrals)                                                                                                                        | idea   |
@@ -659,7 +659,7 @@ returning one antiderivative without $+ C$, which the text points out).
 graphs). 2: items 5 to 8. 3: items 9 to 12, then the self-review of the whole unit. Each batch is
 one session.
 
-**Batch 1 (built 2026-11-26, for review).** Every item has a `code.mdx` (NumPy and SymPy), outputs
+**Batch 1 (built 2026-11-26, approved by the owner the same day without changes).** Every item has a `code.mdx` (NumPy and SymPy), outputs
 from real runs. Library (`src/lib/math/integrals.ts`, with tests): `sumOfPowers`, `accumulate`,
 `signedRegions` (the pieces of the region between two graphs, cut at the crossings); `plotBox`
 gained `invert` and `stackPlotBoxes` (boxes that share the x scale). Kit: `SignedArea` (teal above,
@@ -695,6 +695,46 @@ item 5 extends the summary with part 2), `antiderivative`, `initial-value`; `rie
 **For the review:** the $\sum k^2$ "pyramid" and the $\sum k^3$ square are proofs in the
 explanation (telescoping, L-shaped bands), not stage pictures; the stage shows the staircase and
 the strips under $x^2$. The stacked graphs of item 3 turn off pan and zoom.
+
+**Batch 2 (built 2026-11-26, for review).** Items 5 to 8; the two items with a stage have a
+`code.mdx` (SymPy and NumPy, outputs from real runs). Library: expression answers take
+`upToConstant` (`src/lib/practice`), so an indefinite integral is accepted with or without
+$+ C$; a $C$ that multiplies $x$ is rejected, and the shown answer ends in $+ C$. Kit: `Strips`
+(the rectangles of a Riemann sum) moved from `definite-integral` into `math-plot`. Terms:
+`indefinite-integral`, `substitution-rule`; `fundamental-theorem-of-calculus` now states part 2.
+Fixed on the way: the heading "Motion backward" in `antiderivatives` had merged with its
+paragraph.
+
+- `fundamental-theorem` (lesson, 6 steps, each with a check): `proof` ($A$ and
+  $F = \frac{x^3}{3} + 1$ side by side, both rises drawn, the constant $F - A$ in a readout);
+  `evaluate` ($[F]_a^b$ of $x^2 - 2x$, the two parts cancel at $b = 3$); `sums` (right sums of
+  $x^2$ against $\frac{b^3}{3}$); `indefinite` (the family $\sin x + C$ and the area function
+  from a draggable $a$: its constant $-\sin a$ never reaches $\sin x + 2$, so the family is larger
+  than the set of area functions); `trap` ($\frac{1}{x^2}$ on $[-1, 1]$, area outside
+  $(-\varepsilon, \varepsilon)$ against the $-2$ of the formula); `moving`
+  ($\int_x^{x^2} \frac{1}{t}\,dt$, the strip gained at the top and the one lost at the bottom).
+  FTC part 2 proved from part 1 and the MVT corollary.
+- `practice-antiderivatives-and-ftc` (10 generators): speed readings (left, right, trapezoid),
+  a sum to its limit, signed areas from geometry (triangles, part of a disk, $\lvert x - c \rvert$),
+  the rules from given integrals, indefinite integrals (2 or 3 terms from the table), initial
+  value problems (a cart's velocity and position, $F$ from $F'$ and a value), definite integrals,
+  $G'(x_0)$ for accumulation functions with no elementary antiderivative (moving upper, lower and
+  both bounds), when the theorem applies (choice), and a self-graded proof of
+  $\frac{d}{dx}\int_a^{g(x)} f = f(g(x))\,g'(x)$.
+- `substitution` (7 steps; two plot boxes of equal scale, $x$ above and $u$ below, purple
+  mapping lines): `chain`, `strip` (a strip and its image, equal areas exactly), `bounds`,
+  `turn-back` ($u = \frac{x^2}{2}$ on $[-1, 2]$: the pass down is red and cancels), `symmetry`
+  (odd above, even below), `units` (L/min against L/h, $u = 60t$), `no-formula` ($e^{-x^2}$ and
+  its accumulation function, approaching $\frac{\sqrt{\pi}}{2}$). The substitution rule proved
+  from both parts of FTC; choosing $u$ with four worked cases ($\tan x$ included).
+- `practice-substitution` (10 generators): powers of $mx + c$, a power of an inner polynomial,
+  exponentials, trigonometric integrands ($\tan x$ included), logarithms, definite integrals with
+  new bounds, choosing $u$ (choice), odd and even parts, a change of units (a pump in L/min over
+  hours), and a self-graded proof that odd integrands give $0$.
+
+**For the review:** the indefinite-integral answers accept any constant, so typing $+ C$ is
+optional (the solution always shows it). In `substitution`, the two boxes share one scale only
+in the steps where areas are compared; `units` and `no-formula` use their own scales.
 
 **Review decisions (2026-11-26).** The owner kept every question as drafted: twelve items, the
 legacy `riemann-sums` revised with two added steps, the sum formulas proved in item 2, and the

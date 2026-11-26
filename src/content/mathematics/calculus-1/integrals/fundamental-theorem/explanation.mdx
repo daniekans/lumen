@@ -1,0 +1,112 @@
+The <Term id="definite-integral">definite integral</Term> is a limit of sums, and computing it from
+the definition took a formula for $1^2 + 2^2 + \dots + n^2$ and a limit. This lesson replaces that
+work with one subtraction: find an <Term id="antiderivative">antiderivative</Term> $F$ of $f$, then
+$\int_a^b f(x)\,dx = F(b) - F(a)$.
+
+## Part 2 of the fundamental theorem
+
+**Theorem (fundamental theorem of calculus, part 2).** If $f$ is continuous on $[a, b]$ and $F$ is
+an antiderivative of $f$ on $[a, b]$, then
+
+$$
+\int_a^b f(x)\,dx = F(b) - F(a).
+$$
+
+**Proof.** Let $A(x) = \int_a^x f(t)\,dt$, the <Term id="accumulation-function">accumulation
+function</Term> from $a$. By part 1 of the <Term id="fundamental-theorem-of-calculus">fundamental
+theorem</Term>, $A' = f$ on $[a, b]$, so $A$ and $F$ are two antiderivatives of $f$ on one
+interval. Two antiderivatives on an interval differ by a constant (the consequence of the <Term id="mean-value-theorem">mean value theorem</Term>), so $F(x) = A(x) + C$ for every $x$ in
+$[a, b]$. Then
+
+$$
+F(b) - F(a) = \bigl(A(b) + C\bigr) - \bigl(A(a) + C\bigr) = A(b) - A(a) = \int_a^b f(t)\,dt - 0.
+$$
+
+$A(a) = 0$ because an integral over an interval of width $0$ is $0$. $\blacksquare$
+
+In the <StepLink step="proof">first step</StepLink>, $A$ and $F = \frac{x^3}{3} + 1$ are two
+antiderivatives of $x^2$. They are the same curve shifted up, so they rise by the same amount
+between $a$ and $b$, and the rise of $A$ is the shaded area. Any antiderivative will do: the
+constant cancels.
+
+## Evaluating integrals
+
+The difference $F(b) - F(a)$ is written $\left[F(x)\right]_a^b$ (or $F(x)\big\rvert_a^b$):
+
+$$
+\int_1^3 (x^2 - 2x)\,dx = \left[\frac{x^3}{3} - x^2\right]_1^3 = (9 - 9) - \left(\frac{1}{3} - 1\right) = \frac{2}{3}.
+$$
+
+The theorem makes no distinction between the parts above and below the axis: it gives the <Term id="signed-area">signed area</Term>, as the definite integral is. In the <StepLink step="evaluate">second step</StepLink>, $\int_0^3 (x^2 - 2x)\,dx = 0$ because the
+part below the axis on $[0, 2]$ and the part above on $[2, 3]$ have the same area.
+
+The exact areas of the lesson on the definite integral now take one line each. For $b > 0$,
+
+$$
+\int_0^b x^2\,dx = \left[\frac{x^3}{3}\right]_0^b = \frac{b^3}{3},
+$$
+
+which <StepLink step="sums">the right sums</StepLink> still approach as $n$ grows. The sums are
+still what the integral means; the theorem is a shortcut to their limit.
+
+Before evaluating, check the hypothesis: $f$ continuous on the whole of $[a, b]$, and $F' = f$ at
+every point of it.
+
+## The indefinite integral
+
+The <Term id="indefinite-integral">indefinite integral</Term> is the family of all
+antiderivatives of $f$ on an interval, written with the integral sign and no bounds:
+
+$$
+\int f(x)\,dx = F(x) + C \quad \text{means} \quad F'(x) = f(x).
+$$
+
+For example, $\int \cos x\,dx = \sin x + C$ and $\int x^n\,dx = \frac{x^{n+1}}{n + 1} + C$ for
+$n \ne -1$. Every line of the table of antiderivatives is an indefinite integral.
+
+Two objects share one sign. $\int_a^b f(x)\,dx$ is a number, the limit of sums; $\int f(x)\,dx$ is
+a family of functions. The fundamental theorem is the reason they share it: the number is computed
+from any member of the family. In Leibniz notation, $f(x)\,dx$ is still the piece being added, as in
+the definite integral; without bounds, the sign asks for every function whose <Term id="differential">differential</Term> is $f(x)\,dx$.
+
+The family is larger than the set of accumulation functions. Each
+$\int_a^x \cos t\,dt = \sin x - \sin a$ is a member, with constant $-\sin a$ between $-1$ and $1$. <StepLink step="indefinite">Dragging $a$</StepLink> never reaches $\sin x + 2$, which is still an
+antiderivative of $\cos x$. So $\int f(x)\,dx$ means all antiderivatives, and $\int_a^x f(t)\,dt$
+is one of them.
+
+## When the formula does not apply
+
+$-\frac{1}{x}$ has derivative $\frac{1}{x^2}$, and a careless evaluation gives
+
+$$
+\left[-\frac{1}{x}\right]_{-1}^{1} = -1 - 1 = -2,
+$$
+
+a negative number for a function that is positive everywhere. The hypothesis fails:
+$\frac{1}{x^2}$ is not continuous on $[-1, 1]$, and $-\frac{1}{x}$ is an antiderivative on each
+side of $0$ but not on an interval containing $0$. The function is not even bounded there, so it
+is not <Term id="integrable">integrable</Term> on $[-1, 1]$. The area outside
+$(-\varepsilon, \varepsilon)$ is $2\left(\frac{1}{\varepsilon} - 1\right)$, which <StepLink step="trap">grows without bound</StepLink> as $\varepsilon \to 0$. Integrals over
+intervals where $f$ blows up are improper integrals, defined as limits in Calculus 2.
+
+## Bounds that move
+
+Part 1 and the chain rule give the derivative of an integral whose bounds are functions. With
+$A(x) = \int_a^x f(t)\,dt$, for continuous $f$ and differentiable $g$ and $h$:
+
+$$
+\int_{g(x)}^{h(x)} f(t)\,dt = A(h(x)) - A(g(x)), \qquad
+\frac{d}{dx} \int_{g(x)}^{h(x)} f(t)\,dt = f(h(x))\,h'(x) - f(g(x))\,g'(x).
+$$
+
+The upper end moves at rate $h'(x)$ and adds area at height $f(h(x))$; the lower end moves at
+rate $g'(x)$ and removes area at height $f(g(x))$. In the <StepLink step="moving">last step</StepLink>, $f(t) = \frac{1}{t}$ from $x$ to $x^2$:
+
+$$
+\frac{d}{dx} \int_x^{x^2} \frac{1}{t}\,dt = \frac{1}{x^2} \cdot 2x - \frac{1}{x} \cdot 1 = \frac{1}{x},
+$$
+
+which agrees with the integral itself, $\ln x^2 - \ln x = \ln x$ for $x > 0$.
+
+The next item undoes the chain rule inside the integral, so that more functions get an
+antiderivative.

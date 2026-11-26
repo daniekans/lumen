@@ -12,6 +12,11 @@ export type Answer =
       tex: string
       /** Sampling range for each variable. Defaults to [-3, 3]. */
       ranges?: Readonly<Record<string, readonly [number, number]>>
+      /**
+       * Accept any expression that differs from `tex` by a constant, as an indefinite integral
+       * does. The learner may write the constant as C (it is read as 0) or leave it out.
+       */
+      upToConstant?: boolean
     }
   | {
       kind: 'list'
@@ -68,7 +73,7 @@ export const answerTex = (a: Answer): string | undefined => {
     case 'number':
       return formatNumber(a.value)
     case 'expression':
-      return a.tex
+      return a.upToConstant ? `${a.tex} + C` : a.tex
     case 'list':
       return a.values.map(formatNumber).join(',\\ ')
     case 'vector':

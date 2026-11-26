@@ -1,0 +1,128 @@
+The table of antiderivatives covers single functions. A composition such as $x e^{-x^2/2}$ is not
+in it, but it is the derivative of $-e^{-x^2/2}$ by the chain rule. Substitution finds such
+antiderivatives by running the chain rule backward.
+
+## The chain rule backward
+
+If $F' = f$, the chain rule gives
+
+$$
+\frac{d}{dx} F(g(x)) = f(g(x))\,g'(x).
+$$
+
+So $F(g(x))$ is an <Term id="antiderivative">antiderivative</Term> of $f(g(x))\,g'(x)$:
+
+$$
+\int f(g(x))\,g'(x)\,dx = F(g(x)) + C.
+$$
+
+In practice, name the inside $u = g(x)$. Its <Term id="differential">differential</Term> is
+$du = g'(x)\,dx$, and the integral becomes one in $u$. For $\int x e^{-x^2/2}\,dx$, take
+$u = \frac{x^2}{2}$; then $du = x\,dx$, and
+
+$$
+\int x e^{-x^2/2}\,dx = \int e^{-u}\,du = -e^{-u} + C = -e^{-x^2/2} + C.
+$$
+
+In the <StepLink step="chain">first step</StepLink>, the purple lines send each point $x$ on the
+upper axis to $u = g(x)$ on the lower one.
+
+## Why the differentials work
+
+Leibniz notation makes the substitution look like algebra: replace $g(x)$ by $u$ and $g'(x)\,dx$
+by $du$. The picture says why it is right. A strip from $x$ to $x + dx$ under the upper graph is
+sent to a strip from $g(x)$ to $g(x + dx)$ under $f(u)$. The new strip is wider or narrower by the
+factor $g'(x)$, since $du \approx g'(x)\,dx$ (the linear approximation), and the upper integrand
+carries exactly that factor in its height. In the <StepLink step="strip">second step</StepLink> the
+two strips have the same area for every $x$ and $dx$, not only approximately: the theorem below
+proves it.
+
+The algebra on differentials is a convenient notation; the theorem is what makes it valid.
+
+## Definite integrals: new bounds
+
+**Theorem (the <Term id="substitution-rule">substitution rule</Term>).** If $g'$ is continuous on
+$[a, b]$ and $f$ is continuous on an interval containing the values of $g$ on $[a, b]$, then
+
+$$
+\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du.
+$$
+
+**Proof.** $f$ is continuous on an interval containing the values of $g$, so it has an
+antiderivative $F$ there (part 1 of the <Term id="fundamental-theorem-of-calculus">fundamental
+theorem</Term>). By the chain rule, $F(g(x))$ is an antiderivative of $f(g(x))\,g'(x)$, which is
+continuous on $[a, b]$. Part 2 of the theorem, applied twice:
+
+$$
+\int_a^b f(g(x))\,g'(x)\,dx = F(g(b)) - F(g(a)) = \int_{g(a)}^{g(b)} f(u)\,du. \qquad \blacksquare
+$$
+
+The bounds move with the variable: when $x$ runs from $a$ to $b$, $u$ runs from $g(a)$ to $g(b)$,
+and there is no need to return to $x$. In the <StepLink step="bounds">third step</StepLink>:
+
+$$
+\int_0^b x e^{-x^2/2}\,dx = \int_0^{b^2/2} e^{-u}\,du = 1 - e^{-b^2/2}.
+$$
+
+As $b$ grows, this area approaches $1$. Probability uses functions like $x e^{-x^2/2}$, with total
+area $1$ on $[0, \infty)$, as densities.
+
+## A substitution that turns back
+
+The proof never uses that $g$ is one-to-one. On $[-1, 2]$, $u = \frac{x^2}{2}$ falls from
+$\frac{1}{2}$ to $0$ and then rises to $2$. On the way down, $du = x\,dx$ is negative, so that pass
+adds $\int_{1/2}^{0} e^{-u}\,du < 0$; on the way up it adds $\int_0^2 e^{-u}\,du$. The part of
+$[0, \frac{1}{2}]$ covered twice cancels, and
+
+$$
+\int_{-1}^{2} x e^{-x^2/2}\,dx = \int_{1/2}^{2} e^{-u}\,du = e^{-1/2} - e^{-2}.
+$$
+
+The <StepLink step="turn-back">fourth step</StepLink> traces both passes. On the upper axis, the
+same cancellation is the part below the axis on $[-1, 0]$.
+
+## Odd and even integrands
+
+A function is odd when $f(-x) = -f(x)$ and even when $f(-x) = f(x)$. With $u = -x$, $du = -dx$:
+
+$$
+\int_{-a}^{0} f(x)\,dx = \int_{a}^{0} f(-u)\,(-du) = \int_0^a f(-u)\,du.
+$$
+
+For odd $f$ this is $-\int_0^a f(u)\,du$, so $\int_{-a}^{a} f(x)\,dx = 0$. For even $f$ it is
+$\int_0^a f(u)\,du$, so $\int_{-a}^{a} f(x)\,dx = 2\int_0^a f(x)\,dx$.
+
+The fifth step shows <StepLink step="symmetry">both cases</StepLink> for every $a$. The integral
+of $x^3\cos x$ on $[-\pi, \pi]$ is $0$ without finding an antiderivative.
+
+## A change of units
+
+A substitution can be a change of units. Water flows into a tank at $r(u)$ liters per minute, with
+$u$ in minutes. In hours, $u = 60t$ and $du = 60\,dt$:
+
+$$
+\int_0^{120} r(u)\,du = \int_0^{2} r(60t) \cdot 60\,dt.
+$$
+
+The factor $60$ turns liters per minute into liters per hour, and the total is the same number of
+liters (<StepLink step="units">sixth step</StepLink>). This is the linear case of the rule:
+$\int f(mx + c)\,dx = \frac{1}{m}F(mx + c) + C$ for $m \ne 0$.
+
+## Choosing $u$
+
+Look for a composition whose inside has its derivative as a factor elsewhere, up to a constant:
+
+- $\int 3x^2 \cos(x^3)\,dx$: $u = x^3$, $du = 3x^2\,dx$, so $\sin(x^3) + C$.
+- $\int x e^{-x^2}\,dx$: $u = x^2$, $du = 2x\,dx$, so $x\,dx = \frac{1}{2}du$ and the result is
+  $-\frac{1}{2}e^{-x^2} + C$. A constant factor is fixed by dividing.
+- $\int \frac{2x}{1 + x^2}\,dx$: $u = 1 + x^2$, so $\ln(1 + x^2) + C$.
+- $\int \tan x\,dx = \int \frac{\sin x}{\cos x}\,dx$: $u = \cos x$, $du = -\sin x\,dx$, so
+  $-\ln\lvert \cos x \rvert + C$ on each interval where $\cos x \ne 0$.
+
+Only a constant can be fixed this way. In $\int e^{-x^2}\,dx$ the factor $x$ is missing, and no
+substitution helps: this function has no antiderivative built from the usual functions. Its
+accumulation function exists all the same (the <StepLink step="no-formula">last step</StepLink>
+draws it by numerical integration) and approaches $\frac{\sqrt{\pi}}{2}$. Probability gives it a
+name, since the normal distribution is built from $e^{-x^2/2}$.
+
+Calculus 2 adds integration by parts, which undoes the product rule.

@@ -9,6 +9,7 @@ export const unit = defineUnit({
     { id: 'definite-integral', title: 'Definite integrals as signed areas and their rules' },
     { id: 'fundamental-theorem', title: 'The fundamental theorem of calculus' },
     { id: 'antiderivatives', title: 'Antiderivatives and initial values' },
+    { id: 'substitution', title: 'Integration by substitution' },
   ],
   terms: [
     {
@@ -74,7 +75,7 @@ export const unit = defineUnit({
       id: 'fundamental-theorem-of-calculus',
       title: 'Fundamental theorem of calculus',
       summary:
-        "Part 1: if $f$ is continuous on an interval containing $a$, then $A(x) = \\int_a^x f(t)\\,dt$ has $A'(x) = f(x)$. Integration builds an antiderivative, and differentiation undoes it.",
+        "Part 1: if $f$ is continuous on an interval containing $a$, then $A(x) = \\int_a^x f(t)\\,dt$ has $A'(x) = f(x)$. Part 2: if $f$ is continuous on $[a, b]$ and $F' = f$ there, then $\\int_a^b f(x)\\,dx = F(b) - F(a)$. Integration builds an antiderivative, and an antiderivative evaluates integrals.",
       introducedIn: 'accumulation-functions',
     },
     {
@@ -92,6 +93,22 @@ export const unit = defineUnit({
       summary:
         "A known value of the function being found, which fixes the constant of an antiderivative: $C = y_0 - F(x_0)$. Finding $F$ from $F' = f$ and $F(x_0) = y_0$ is an initial value problem.",
       introducedIn: 'antiderivatives',
+    },
+    {
+      id: 'indefinite-integral',
+      title: 'Indefinite integral',
+      tex: '\\int f(x)\\,dx = F(x) + C',
+      summary:
+        'The family of all antiderivatives of $f$ on an interval, written with the integral sign and no bounds. The fundamental theorem is why the same sign serves both: a definite integral is evaluated with any member of the family.',
+      introducedIn: 'fundamental-theorem',
+    },
+    {
+      id: 'substitution-rule',
+      title: 'Substitution rule',
+      tex: "\\int_a^b f(g(x))\\,g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du",
+      summary:
+        "The chain rule read backward: with $u = g(x)$ and $du = g'(x)\\,dx$, an integral in $x$ becomes one in $u$. It holds when $g'$ is continuous on $[a, b]$ and $f$ is continuous on the values of $g$; $g$ need not be one-to-one.",
+      introducedIn: 'substitution',
     },
   ],
 })

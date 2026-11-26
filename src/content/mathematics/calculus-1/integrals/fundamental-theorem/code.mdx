@@ -1,0 +1,118 @@
+SymPy evaluates definite integrals with `sp.integrate(f, (x, a, b))`, which uses an antiderivative,
+as the theorem says. The blocks below check each step against that, and against sums with NumPy.
+
+## Any antiderivative will do
+
+Two antiderivatives of $x^2$, the area function from $a$ and one with a constant of $1$, differ by
+a constant, so their rises from $a$ to $b$ agree:
+
+```python title="proof.py" step=proof colors="f=blue A=green F=green" check
+import numpy as np
+import sympy as sp
+
+x, t, a, b = sp.symbols("x t a b")
+f = x**2
+A = sp.integrate(f.subs(x, t), (t, a, x))  # area from a to x
+F = x**3 / 3 + 1
+print(sp.simplify(F - A))  # no x: a constant
+rise = lambda G: sp.simplify(G.subs(x, b) - G.subs(x, a))
+print(rise(A) == rise(F))
+```
+
+```output
+a**3/3 + 1
+True
+```
+
+## Evaluation gives the signed area
+
+$\left[F\right]_a^b$ by hand, then by `integrate` with bounds. On $[0, 3]$ the part below the axis
+cancels the part above:
+
+```python title="evaluate.py" step=evaluate colors="F=green" check
+F = sp.integrate(x**2 - 2 * x, x)
+print(F)
+print(F.subs(x, 3) - F.subs(x, 1))
+print(sp.integrate(x**2 - 2 * x, (x, 0, 3)))
+```
+
+```output
+x**3/3 - x**2
+2/3
+0
+```
+
+## The sums in one line
+
+Right sums of $x^2$ on $[0, 2]$ against $\frac{b^3}{3}$ from the antiderivative:
+
+```python title="sums.py" step=sums check
+def right_sum(f, a, b, n):
+    dx = (b - a) / n
+    xs = a + dx * np.arange(1, n + 1)
+    return np.sum(f(xs)) * dx
+
+for n in (4, 60, 6000):
+    print(n, right_sum(np.square, 0, 2, n))
+print("b^3/3 =", 2**3 / 3)
+```
+
+```output
+4 3.75
+60 2.7337037037037035
+6000 2.66733337037037
+b^3/3 = 2.6666666666666665
+```
+
+## The indefinite integral
+
+SymPy's `integrate` without bounds returns one member of the family. The area function from $a$
+is another, with the constant $-\sin a$:
+
+```python title="indefinite.py" step=indefinite colors="F=green" check
+print(sp.integrate(sp.cos(x), x))
+print(sp.integrate(sp.cos(t), (t, a, x)))
+print(sp.integrate(3 * x**2 + sp.cos(x), x))
+```
+
+```output
+sin(x)
+-sin(a) + sin(x)
+x**3 + sin(x)
+```
+
+## When the formula does not apply
+
+Subtracting the antiderivative at the ends gives $-2$. SymPy checks the integrand on the
+interval first and finds the infinite area:
+
+```python title="trap.py" step=trap colors="f=blue F=green" check
+f = 1 / x**2
+F = sp.integrate(f, x)
+print(F, F.subs(x, 1) - F.subs(x, -1))
+print(sp.integrate(f, (x, -1, 1)))
+```
+
+```output
+-1/x -2
+oo
+```
+
+## Both bounds move
+
+`sp.Integral` keeps the integral unevaluated; `diff` then applies part 1 and the chain rule to
+both bounds. `expand_log` with `force` assumes $x > 0$, as the step does:
+
+```python title="moving.py" step=moving colors="f=blue" check
+I = sp.Integral(1 / t, (t, x, x**2))
+print(sp.diff(I, x))
+print(sp.expand_log(I.doit(), force=True))
+J = sp.Integral(1 / t, (t, x, x**3))
+print(sp.diff(J, x).subs(x, 2))
+```
+
+```output
+1/x
+log(x)
+1
+```
