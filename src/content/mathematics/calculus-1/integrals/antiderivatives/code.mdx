@@ -1,0 +1,94 @@
+SymPy finds antiderivatives with `sp.integrate(f, x)`. It returns one antiderivative and leaves out
+the $+ C$, so the constant is ours to add; checking an answer is `sp.diff`.
+
+## A family of curves
+
+One antiderivative from SymPy, then the family by adding a symbol `C`. Every member has the same
+derivative:
+
+```python title="family.py" step=family colors="f=blue F=green" check
+import sympy as sp
+
+x, C = sp.symbols("x C")
+f = x**2 - 1
+F = sp.integrate(f, x)  # one antiderivative, no + C
+print(F)
+print(sp.diff(F + C, x))
+```
+
+```output
+x**3/3 - x
+x**2 - 1
+```
+
+## One value picks one curve
+
+An initial value is an equation for `C`:
+
+```python title="initial.py" step=initial colors="F=green" check
+x0, y0 = 0, 2
+c = sp.solve(sp.Eq((F + C).subs(x, x0), y0), C)[0]
+print(c, F + c)
+```
+
+```output
+2 x**3/3 - x + 2
+```
+
+## Two pieces
+
+SymPy writes `log(x)` for the antiderivative of $\frac{1}{x}$, which is right only for $x > 0$.
+`ln|x|` works on both sides, and its derivative is $\frac{1}{x}$ there too:
+
+```python title="ln.py" step=ln colors="F=green" check
+print(sp.integrate(1 / x, x))
+neg = sp.symbols("neg", negative=True)
+print(sp.diff(sp.log(sp.Abs(neg)), neg))
+```
+
+```output
+log(x)
+1/neg
+```
+
+## The table
+
+The rules of the table, each checked by differentiating; `n` is a symbol, so SymPy splits off
+$n = -1$ itself, and it writes $\tan x$ as `sin(x)/cos(x)`:
+
+```python title="table.py" step=table colors="f=blue F=green" check
+n = sp.symbols("n")
+print(sp.integrate(x**n, x))
+for f in [sp.exp(x), sp.sin(x), sp.cos(x), sp.sec(x) ** 2, 1 / (1 + x**2)]:
+    F = sp.integrate(f, x)
+    print(f, "->", F, sp.simplify(sp.diff(F, x) - f) == 0)
+```
+
+```output
+Piecewise((x**(n + 1)/(n + 1), Ne(n, -1)), (log(x), True))
+exp(x) -> exp(x) True
+sin(x) -> -cos(x) True
+cos(x) -> sin(x) True
+sec(x)**2 -> sin(x)/cos(x) True
+1/(x**2 + 1) -> atan(x) True
+```
+
+## Motion backward
+
+Two antiderivatives, each with its constant fixed by an initial value:
+
+```python title="motion.py" step=motion colors="a=orange v=teal s=blue" check
+t, v0, s0 = sp.symbols("t v_0 s_0")
+a = sp.Rational(-49, 5)  # -9.8 m/s²
+v = sp.integrate(a, t) + v0  # v(0) = v0
+s = sp.integrate(v, t) + s0  # s(0) = s0
+print(v)
+print(s)
+print(s.subs({v0: sp.Rational(98, 5), s0: 0, t: 2}))  # the top
+```
+
+```output
+-49*t/5 + v_0
+s_0 - 49*t**2/10 + t*v_0
+98/5
+```

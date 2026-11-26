@@ -642,10 +642,10 @@ returning one antiderivative without $+ C$, which the text points out).
 
 | #   | Item                             | Kind       | Skills                                                  | Content                                                                                                                                                                                                                                                                                                                       | Status |
 | --- | -------------------------------- | ---------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| 1   | riemann-sums (legacy)            | explore    | riemann-sums                                            | Revised, visual kept: sigma notation with the strips indexed; sample points and the four rules; error rates with their condition; the trip from speed samples; the limit and the notation $\int_a^b f(x)\,dx$ (S for sum, $dx$ from $\Delta x$)                                                                               | idea   |
-| 2   | definite-integral                | lesson     | definite-integral                                       | Signed area (below the axis counts negative); integrable functions, unequal strips; $\int_0^b x\,dx$ and $\int_0^b x^2\,dx = \frac{b^3}{3}$ from $\sum k$ and $\sum k^2$ (pictures of the sums); linearity, adding intervals, reversed bounds, bounds $m(b - a) \le \int \le M(b - a)$; areas from geometry; the tank; checks | idea   |
-| 3   | accumulation-functions           | explore    | fundamental-theorem                                     | $A(x) = \int_a^x f(t)\,dt$ with a draggable $x$ and $A$ drawn below; $A$ falls where $f < 0$; the strip $f(x)\,h$ and the squeeze, so $A' = f$ (FTC part 1); a jump in $f$ gives a corner in $A$; moving $a$ shifts $A$; $\int_a^{g(x)}$ and the chain rule; the reservoir, cumulative cases                                  | idea   |
-| 4   | antiderivatives                  | explore    | antiderivatives                                         | The family $F + C$ as vertical shifts with equal slopes; one initial value picks one curve; $\ln\lvert x \rvert$ with two constants; the table from the derivative rules (power for $n \ne -1$, $\frac{1}{x}$, $e^x$, $\sin$, $\cos$, $\sec^2$, $\frac{1}{1 + x^2}$); motion from $a$ to $v$ to $s$                           | idea   |
+| 1   | riemann-sums (legacy)            | explore    | riemann-sums                                            | Revised, visual kept: sigma notation with the strips indexed; sample points and the four rules; error rates with their condition; the trip from speed samples; the limit and the notation $\int_a^b f(x)\,dx$ (S for sum, $dx$ from $\Delta x$)                                                                               | built  |
+| 2   | definite-integral                | lesson     | definite-integral                                       | Signed area (below the axis counts negative); integrable functions, unequal strips; $\int_0^b x\,dx$ and $\int_0^b x^2\,dx = \frac{b^3}{3}$ from $\sum k$ and $\sum k^2$ (pictures of the sums); linearity, adding intervals, reversed bounds, bounds $m(b - a) \le \int \le M(b - a)$; areas from geometry; the tank; checks | built  |
+| 3   | accumulation-functions           | explore    | fundamental-theorem                                     | $A(x) = \int_a^x f(t)\,dt$ with a draggable $x$ and $A$ drawn below; $A$ falls where $f < 0$; the strip $f(x)\,h$ and the squeeze, so $A' = f$ (FTC part 1); a jump in $f$ gives a corner in $A$; moving $a$ shifts $A$; $\int_a^{g(x)}$ and the chain rule; the reservoir, cumulative cases                                  | built  |
+| 4   | antiderivatives                  | explore    | antiderivatives                                         | The family $F + C$ as vertical shifts with equal slopes; one initial value picks one curve; $\ln\lvert x \rvert$ with two constants; the table from the derivative rules (power for $n \ne -1$, $\frac{1}{x}$, $e^x$, $\sin$, $\cos$, $\sec^2$, $\frac{1}{1 + x^2}$); motion from $a$ to $v$ to $s$                           | built  |
 | 5   | fundamental-theorem              | lesson     | fundamental-theorem, antiderivatives                    | FTC part 2 proved from part 1; $[F]_a^b$; the indefinite integral and why one sign serves both; areas by evaluation (the sum work of item 2 in one line); the $\frac{1}{x^2}$ trap; $\frac{d}{dx}\int_{g(x)}^{h(x)} f$; checks                                                                                                | idea   |
 | 6   | practice-antiderivatives-and-ftc | practice   | definite-integral, antiderivatives, fundamental-theorem | Riemann sums from a table, sums to limits, signed areas from geometry, properties, antiderivatives, initial value problems (motion), definite integrals, derivatives of accumulation functions, when FTC does not apply (choice), a self-graded proof ($\frac{d}{dx}\int_a^{g(x)} f = f(g(x))\,g'(x)$)                        | idea   |
 | 7   | substitution                     | explore    | substitution                                            | The chain rule backward; the $x$-axis mapped onto the $u$-axis, a strip of width $dx$ onto one of width $du = g'(x)\,dx$; new bounds for definite integrals; a $g$ that turns back; odd and even integrands; units changed by $u = 60t$; when no substitution works ($e^{-x^2}$)                                              | idea   |
@@ -658,6 +658,43 @@ returning one antiderivative without $+ C$, which the text points out).
 **Batches.** 1: items 1 to 4 (with `sumOfPowers`, `accumulate`, `SignedArea` and the stacked
 graphs). 2: items 5 to 8. 3: items 9 to 12, then the self-review of the whole unit. Each batch is
 one session.
+
+**Batch 1 (built 2026-11-26, for review).** Every item has a `code.mdx` (NumPy and SymPy), outputs
+from real runs. Library (`src/lib/math/integrals.ts`, with tests): `sumOfPowers`, `accumulate`,
+`signedRegions` (the pieces of the region between two graphs, cut at the crossings); `plotBox`
+gained `invert` and `stackPlotBoxes` (boxes that share the x scale). Kit: `SignedArea` (teal above,
+red below; takes a box's `map`) and `PlotPanel` (grid and axes inside a box, the x-axis at
+$y = 0$). Terms: `sigma-notation`, `integrand`, `signed-area`, `integrable`,
+`accumulation-function`, `variable-of-integration`, `fundamental-theorem-of-calculus` (part 1;
+item 5 extends the summary with part 2), `antiderivative`, `initial-value`; `riemann-sum` and
+`definite-integral` got unequal strips and the conditions.
+
+- `riemann-sums` (6 steps, legacy visual kept): added `sigma` (four strips with $x_0, \dots, x_4$
+  and their terms labeled, $S_4$ written on the stage) and `trip` (speed
+  $90(1 - e^{-t/2})$ km/h, ten readings, left sum $11.21$ km against $12.02$; the stage is scaled
+  so stage area reads in km). The `limit` step writes the sum turning into $\int$. Explanation:
+  sigma notation and the dummy index, error bounds with $f'$ and $f''$ continuous (proofs in
+  Calculus 2), the notation (long S, $dx$ from $\Delta x$, the differential deferred to item 3).
+- `definite-integral` (8 steps, each with a check): signed area of $x - 1$ with $b$ draggable; the
+  tank ($20 - 4t$ L/min, net $32$ L); unequal random strips on a function with one jump ("New
+  strips"); the staircase for $\sum k$ with the dashed second copy; $x^2$ with $\sum k^2$;
+  adding intervals with $c$; bounds $m(b - a)$ and $M(b - a)$ (purple and orange dashed
+  rectangles); the half disk. The explanation proves $\sum k^2$ by telescoping
+  $(k + 1)^3 - k^3$ and $\sum k^3 = (\sum k)^2$ by the L-shaped bands of a square, in words.
+- `accumulation-functions` (7 steps): $f$ above and $A$ below on `stackPlotBoxes` (not zoomable);
+  the area so far traced; the turns of $A$ at the roots of $f$; the strip squeezed between the
+  least and greatest $f$ with the tangent of slope $f(x)$; a jump and its corner; moving $a$
+  (dashed $A$ for $a = 0$); the upper end $x^2$ with the chain rule measured against
+  $2x\,f(x^2)$; cumulative cases of the logistic outbreak. FTC part 1 proved; the linear
+  approximation and the differential $dA = f(x)\,dx$ as two readings.
+- `antiderivatives` (5 steps): the family $\frac{x^3}{3} - x + C$ with parallel tangents; a
+  draggable initial value; $\ln\lvert x \rvert$ with $C_1$ and $C_2$; the table (power with
+  $n$ from $-3$ to $3$, $n = -1$ giving $\ln\lvert x \rvert$, then $e^x$, $\sin$, $\cos$,
+  $\sec^2$, $\frac{1}{1 + x^2}$; slope of $F$ measured against $f$); motion with $v_0$ and $s_0$.
+
+**For the review:** the $\sum k^2$ "pyramid" and the $\sum k^3$ square are proofs in the
+explanation (telescoping, L-shaped bands), not stage pictures; the stage shows the staircase and
+the strips under $x^2$. The stacked graphs of item 3 turn off pan and zoom.
 
 **Review decisions (2026-11-26).** The owner kept every question as drafted: twelve items, the
 legacy `riemann-sums` revised with two added steps, the sum formulas proved in item 2, and the

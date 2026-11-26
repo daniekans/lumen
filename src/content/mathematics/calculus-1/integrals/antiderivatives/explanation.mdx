@@ -1,0 +1,100 @@
+Differentiation takes $F$ to $F'$. This item runs it backward: given $f$, find the functions whose
+derivative is $f$. The next item uses them to compute integrals without sums.
+
+## Antiderivatives
+
+An **antiderivative** of $f$ on an interval is a function $F$ with $F'(x) = f(x)$ for every $x$
+in the interval. $\frac{x^3}{3} - x$ is an antiderivative of $x^2 - 1$, since its derivative is
+$x^2 - 1$. So is $\frac{x^3}{3} - x + 5$: a constant has derivative $0$. Adding a constant moves
+the <StepLink step="family">graph up or down</StepLink> and leaves every slope as it was, so at each
+$x$ all the tangents of the family are parallel, with slope $f(x)$.
+
+Antiderivatives exist for every continuous function on an interval: the <Term id="accumulation-function">accumulation function</Term> $A(x) = \int_a^x f(t)\,dt$ of the
+previous item is one. Some of them have no formula built from the usual functions ($e^{-x ^ 2}$ is
+the famous example), but they exist all the same.
+
+## All of them, up to a constant
+
+Could some antiderivative be something other than a shift? No, on an interval. This is the
+consequence of the <Term id="mean-value-theorem">mean value theorem</Term> proved in Applications
+of derivatives: if $F' = G'$ on an interval, then $(G - F)' = 0$ there, so $G - F$ is a constant.
+
+**Theorem.** If $F$ is an antiderivative of $f$ on an interval, every antiderivative of $f$ on that
+interval is $F + C$ for some constant $C$.
+
+The constant $C$ is the **constant of integration**. To pick one member of the family, one value
+is enough: an **initial value** $F(x_0) = y_0$ gives $y_0 = F(x_0) + C$, so $C = y_0 - F(x_0)$.
+In the <StepLink step="initial">second step</StepLink>, drag the point: exactly one curve passes
+through it. Finding the $F$ with $F' = f$ and $F(x_0) = y_0$ is called an initial value problem.
+
+For example, the antiderivative of $x^2 - 1$ with $F(0) = 2$ is
+$F(x) = \frac{x^3}{3} - x + C$ with $2 = 0 - 0 + C$, so $F(x) = \frac{x^3}{3} - x + 2$.
+
+## Domains made of several intervals
+
+The theorem needs an interval. The derivative of $\ln\lvert x \rvert$ is $\frac{1}{x}$ for every
+$x \ne 0$: for $x > 0$ it is $\ln x$, and for $x < 0$ it is $\ln(-x)$, whose derivative is
+$\frac{-1}{-x} = \frac{1}{x}$ by the chain rule. The domain of $\frac{1}{x}$ is two intervals, and
+on each the constant is free:
+
+$$
+F(x) =
+\begin{cases}
+\ln\lvert x \rvert + C_1 & x < 0, \\
+\ln\lvert x \rvert + C_2 & x > 0,
+\end{cases}
+$$
+
+with $C_1$ and $C_2$ unrelated. The <StepLink step="ln">third step</StepLink> moves them
+separately. Writing $\ln\lvert x \rvert + C$ with one constant is the usual shorthand, valid on
+each interval separately. The same holds for $-\frac{1}{x}$, the antiderivative of
+$\frac{1}{x^2}$, and for $\tan x$ on each interval between the zeros of $\cos x$.
+
+## The table
+
+Each derivative rule read backward gives an antiderivative. Each line holds on every interval where
+$f$ is defined, with its own constant on each:
+
+| $f(x)$              | an antiderivative $F(x)$ | from                   |
+| ------------------- | ------------------------ | ---------------------- |
+| $x^n$, $n \ne -1$   | $\frac{x^{n+1}}{n + 1}$  | power rule             |
+| $\frac{1}{x}$       | $\ln\lvert x \rvert$     | above                  |
+| $e^x$               | $e^x$                    | $(e^x)' = e^x$         |
+| $\sin x$            | $-\cos x$                | $(\cos x)' = -\sin x$  |
+| $\cos x$            | $\sin x$                 | $(\sin x)' = \cos x$   |
+| $\sec^2 x$          | $\tan x$                 | $(\tan x)' = \sec^2 x$ |
+| $\frac{1}{1 + x^2}$ | $\arctan x$              | inverse derivative     |
+
+The power rule fails at $n = -1$ because it would divide by $n + 1 = 0$, and
+$\ln\lvert x \rvert$ fills exactly that gap; set $n = -1$ in the <StepLink step="table">table
+step</StepLink>. For each rule, the step compares the value of $f$ with the slope of $F$, measured
+from the graph.
+
+Antiderivatives are linear, like derivatives: if $F' = f$ and $G' = g$, then
+$(\alpha F + \beta G)' = \alpha f + \beta g$. So an antiderivative of $3x^2 - 4\cos x$ is
+$x^3 - 4\sin x$. Products and compositions have no such rule; the substitution item undoes the
+chain rule, and Calculus 2 handles products.
+
+To check an antiderivative, differentiate it. This is always possible and always settles the
+question.
+
+## Motion backward <Term id="velocity">Velocity</Term> is the derivative of position, and acceleration the derivative
+
+of velocity, so position is an antiderivative of velocity, and velocity an antiderivative of
+acceleration. The item on motion promised to run this backward. Near the ground, gravity gives $a(t)
+= -9.8$ m/s² (up is positive). Then
+
+$$
+v(t) = -9.8t + C_1, \qquad v(0) = v_0 \implies v(t) = v_0 - 9.8t,
+$$
+
+and one more antiderivative gives
+
+$$
+s(t) = v_0 t - 4.9t^2 + C_2, \qquad s(0) = s_0 \implies s(t) = s_0 + v_0 t - 4.9t^2.
+$$
+
+Two antiderivatives bring two constants, and two initial values fix them: where the ball starts
+and how fast it is thrown. With $v_0 = 19.6$ m/s and $s_0 = 0$ this is the ball of the motion
+item; the <StepLink step="motion">last step</StepLink> then raises $s_0$ to throw it from a
+roof, and every value of $s$ moves up by the same amount.

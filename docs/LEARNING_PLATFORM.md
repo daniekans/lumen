@@ -45,7 +45,7 @@ unit can be picked out of order.
     `plans/linear-algebra.md`; batches 1 and 2 approved 2026-11-19; batch 3 and the unit's
     self-review approved 2026-11-26 without changes)
 17. Calculus 1: Integrals (unit plan approved 2026-11-26 as drafted in `plans/calculus.md`;
-    then three batches, batch 1 next; the legacy `riemann-sums` is item 1)
+    three batches; batch 1 (items 1 to 4) built 2026-11-26 for the owner's review, batch 2 next)
 18. Probability: Probability foundations (unit plan, then batches; batch 1 builds the new kit
     pieces for simulation on the stage)
 19. Outline Machine Learning (after Probability foundations)

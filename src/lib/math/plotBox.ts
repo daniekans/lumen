@@ -21,6 +21,8 @@ export interface PlotBox extends PlotBoxSpec {
    * left out, so pick [a, b] where the graph stays inside the box.
    */
   curve: (f: Fn, a: number, b: number, samples?: number) => Vec2[]
+  /** Stage point to data point, for dragging inside the box. */
+  invert: (p: Vec2) => Vec2
 }
 
 /**
@@ -45,5 +47,40 @@ export const plotBox = (spec: PlotBoxSpec): PlotBox => {
     }
     return pts
   }
-  return { ...spec, map, curve }
+  const invert = ([X, Y]: Vec2): Vec2 => [
+    a0 + ((X - x0) / w) * (a1 - a0),
+    b0 + ((Y - y0) / h) * (b1 - b0),
+  ]
+  return { ...spec, map, curve, invert }
+}
+
+export interface StackSpec {
+  /** Data range along x, shared by every box. */
+  x: readonly [number, number]
+  /** Left edge and width in stage units; by default the box spans x itself (stage x = data x). */
+  left?: number
+  width?: number
+  /** Bottom edge of the lowest box, in stage units. */
+  bottom: number
+  /** Space between boxes, in stage units. */
+  gap: number
+  /** The boxes from top to bottom: each with its data y range and its height in stage units. */
+  rows: readonly { y: readonly [number, number]; height: number }[]
+}
+
+/**
+ * Boxes stacked on one stage that share the x scale, such as f above and its accumulation
+ * function A below: a point at the same x lines up across all of them. Returned top first.
+ */
+export const stackPlotBoxes = (spec: StackSpec): PlotBox[] => {
+  const left = spec.left ?? spec.x[0]
+  const width = spec.width ?? spec.x[1] - spec.x[0]
+  const boxes: PlotBox[] = []
+  let bottom = spec.bottom
+  for (let i = spec.rows.length - 1; i >= 0; i--) {
+    const row = spec.rows[i]!
+    boxes.unshift(plotBox({ at: [left, bottom], size: [width, row.height], x: spec.x, y: row.y }))
+    bottom += row.height + spec.gap
+  }
+  return boxes
 }

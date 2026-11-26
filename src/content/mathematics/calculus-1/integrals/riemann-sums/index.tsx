@@ -16,14 +16,44 @@ import {
   useAnimatedValue,
   useHighlight,
   useStepEffect,
+  useVizStep,
   VizControls,
 } from '@/viz-kit'
 import type { Vec2 } from '@/lib/math'
 
-const f = (x: number) => 1.2 + 0.8 * Math.sin(x) + 0.1 * x
-const A = 0.5
-const B = 5.5
-const EXACT = integrate(f, A, B)
+interface Scene {
+  f: (x: number) => number
+  a: number
+  b: number
+  exact: number
+  area: Vec2[]
+}
+
+const sceneOf = (f: (x: number) => number, a: number, b: number): Scene => ({
+  f,
+  a,
+  b,
+  exact: integrate(f, a, b),
+  area: [
+    [a, 0],
+    ...Array.from({ length: 121 }, (_, k): Vec2 => {
+      const x = a + ((b - a) * k) / 120
+      return [x, f(x)]
+    }),
+    [b, 0],
+  ],
+})
+
+const AREA = sceneOf((x) => 1.2 + 0.8 * Math.sin(x) + 0.1 * x, 0.5, 5.5)
+
+/**
+ * The trip: speed v(t) = 90(1 - e^(-t/2)) km/h over 10 minutes, drawn at 2 minutes and 30 km/h
+ * per stage unit. A strip of width Δx and height y then stands for (30y km/h)(2Δx/60 h) = yΔx km,
+ * so stage areas read directly in kilometers.
+ */
+const TRIP = sceneOf((x) => 3 * (1 - Math.exp(-x)), 0, 5)
+const MINUTES_PER_UNIT = 2
+const KMH_PER_UNIT = 30
 
 const RULES = [
   { value: 'left', label: 'Left' },
@@ -44,16 +74,10 @@ const RULE_WEIGHTS: Record<RiemannRule, readonly number[]> = {
   trapezoid: [1, 0, 0, 0, 0, 1],
 }
 
-const exactArea: Vec2[] = [
-  [A, 0],
-  ...Array.from({ length: 121 }, (_, k): Vec2 => {
-    const x = A + ((B - A) * k) / 120
-    return [x, f(x)]
-  }),
-  [B, 0],
-]
-
 export default function RiemannSums() {
+  const { id } = useVizStep()
+  const trip = id === 'trip'
+  const { f, a: A, b: B, exact: EXACT, area: exactArea } = trip ? TRIP : AREA
   const [n, setN] = useState(1)
   const [rule, setRule] = useState<RiemannRule>('left')
   const [showExact, setShowExact] = useState(false)
@@ -76,8 +100,13 @@ export default function RiemannSums() {
       setRule('left')
       setShowExact(false)
     },
+    sigma: () => {
+      changeN(4, 1)
+      setRule('left')
+      setShowExact(false)
+    },
     more: () => {
-      changeN(8, 1.6)
+      changeN(8, 1.2)
       setRule('left')
       setShowExact(false)
     },
@@ -89,6 +118,11 @@ export default function RiemannSums() {
     limit: () => {
       changeN(64, 3)
       setShowExact(true)
+    },
+    trip: () => {
+      changeN(10, 1)
+      setRule('left')
+      setShowExact(false)
     },
   })
 
@@ -121,28 +155,59 @@ export default function RiemannSums() {
         ariaLabel="Area under a curve approximated by strips"
         overlay={
           <Overlay corner="top-right">
-            <ReadoutPanel>
-              <Readout label="$n$" value={n} />
-              <Readout label="$\Delta x$" value={fmt((B - A) / n, 3)} />
-              <Readout
-                label="Riemann sum"
-                value={fmt(sum, 4)}
-                color={vc.yellow}
-                {...hl.bind('sum')}
-              />
-              <Readout
-                label="$\int_a^b f(x)\,dx$"
-                value={fmt(EXACT, 4)}
-                color={vc.teal}
-                {...hl.bind('exact')}
-              />
-              <Readout label="error" value={fmt(error, 4)} />
-            </ReadoutPanel>
+            {trip ? (
+              <ReadoutPanel>
+                <Readout label="readings $n$" value={n} />
+                <Readout
+                  label="$\Delta t$ (min)"
+                  value={fmt(((B - A) / n) * MINUTES_PER_UNIT, 3)}
+                />
+                <Readout
+                  label="distance, estimate (km)"
+                  value={fmt(sum, 3)}
+                  color={vc.yellow}
+                  hint="Each reading in km/h times $\Delta t$ in hours, added up."
+                  {...hl.bind('sum')}
+                />
+                <Readout
+                  label="distance, exact (km)"
+                  value={fmt(EXACT, 3)}
+                  color={vc.teal}
+                  hint="$\int_0^{10} v(t)\,dt$ with $t$ in minutes, divided by $60$ to turn minutes into hours."
+                  {...hl.bind('exact')}
+                />
+              </ReadoutPanel>
+            ) : (
+              <ReadoutPanel>
+                <Readout label="$n$" value={n} />
+                <Readout label="$\Delta x$" value={fmt((B - A) / n, 3)} />
+                <Readout
+                  label="Riemann sum"
+                  value={fmt(sum, 4)}
+                  color={vc.yellow}
+                  {...hl.bind('sum')}
+                />
+                <Readout
+                  label="$\int_a^b f(x)\,dx$"
+                  value={fmt(EXACT, 4)}
+                  color={vc.teal}
+                  {...hl.bind('exact')}
+                />
+                <Readout label="error" value={fmt(error, 4)} />
+              </ReadoutPanel>
+            )}
           </Overlay>
         }
       >
         <Grid />
-        <Axes />
+        {trip ? (
+          <Axes
+            formatX={(x) => (x < 0 ? null : fmt(x * MINUTES_PER_UNIT, 0))}
+            formatY={(y) => (y < 0 ? null : fmt(y * KMH_PER_UNIT, 0))}
+          />
+        ) : (
+          <Axes />
+        )}
 
         <HoverGroup hoverKey="sum">
           {strips.map((s, k) => (
@@ -186,9 +251,58 @@ export default function RiemannSums() {
             </g>
           ))}
 
-        <MathLabel at={[A, 0]} tex="a" anchor="s" offset={22} />
-        <MathLabel at={[B, 0]} tex="b" anchor="s" offset={22} />
-        <MathLabel at={[6.1, f(6.1)]} tex="f(x)" color={vc.blue} anchor="n" offset={14} />
+        {id === 'sigma' && n === 4 && (
+          <>
+            {[0, 1, 2, 3, 4].map((k) => (
+              <MathLabel
+                key={k}
+                at={[A + k * dx, 0]}
+                tex={k === 0 ? 'a = x_0' : k === 4 ? 'x_4 = b' : `x_${k}`}
+                anchor="s"
+                offset={22}
+                size={15}
+              />
+            ))}
+            {strips.map((s, k) => (
+              <MathLabel
+                key={k}
+                at={[(s.x0 + s.x1) / 2, s.y0 / 2]}
+                tex={`f(x_${k})\\,\\Delta x`}
+                color={vc.yellow}
+                size={14}
+              />
+            ))}
+            <MathLabel
+              at={[0.1, 2.9]}
+              tex="S_4 = \sum_{k=0}^{3} f(x_k)\,\Delta x"
+              anchor="e"
+              size={17}
+            />
+          </>
+        )}
+        {id === 'limit' && (
+          <MathLabel
+            at={[0.1, 2.9]}
+            tex="\sum_{k} f(x_k^*)\,\Delta x \;\longrightarrow\; \int_a^b f(x)\,dx"
+            anchor="e"
+            size={17}
+          />
+        )}
+        {id !== 'sigma' && !trip && (
+          <>
+            <MathLabel at={[A, 0]} tex="a" anchor="s" offset={22} />
+            <MathLabel at={[B, 0]} tex="b" anchor="s" offset={22} />
+          </>
+        )}
+        {trip ? (
+          <>
+            <MathLabel at={[5.6, f(5.6)]} tex="v(t)" color={vc.blue} anchor="n" offset={14} />
+            <MathLabel at={[6.3, 0]} tex="t\ (\text{min})" anchor="n" color={vc.muted} />
+            <MathLabel at={[0, 3.1]} tex="\text{km/h}" anchor="e" offset={10} color={vc.muted} />
+          </>
+        ) : (
+          <MathLabel at={[6.1, f(6.1)]} tex="f(x)" color={vc.blue} anchor="n" offset={14} />
+        )}
       </Stage>
 
       <VizControls>

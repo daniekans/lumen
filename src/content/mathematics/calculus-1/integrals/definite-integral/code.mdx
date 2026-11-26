@@ -1,0 +1,117 @@
+The sums of this item in NumPy, and SymPy for the exact sums and limits. A negative height needs
+no special case: `f(x_star) * dx` is negative there, and `np.sum` subtracts it.
+
+## Signed area
+
+Midpoint sums of $x - 1$ on $[0, 3]$; the strips left of $1$ contribute negative terms:
+
+```python title="signed.py" step=signed colors="terms=yellow" check
+import numpy as np
+import sympy as sp
+
+def midpoint_sum(f, a: float, b: float, n: int) -> float:
+    dx = (b - a) / n
+    x_star = a + (np.arange(n) + 0.5) * dx
+    return float(np.sum(f(x_star) * dx))
+
+terms = (np.arange(6) + 0.5) * 0.5 - 1  # heights, n = 6
+print(terms)
+print(midpoint_sum(lambda x: x - 1, 0, 3, 6))
+```
+
+```output
+[-0.75 -0.25  0.25  0.75  1.25  1.75]
+1.5
+```
+
+## Water in a tank
+
+The rate in liters per minute, summed over minutes, is liters. Splitting by sign gives what
+flowed in and what drained:
+
+```python title="tank.py" step=tank colors="r=blue" check
+r = lambda t: 20 - 4 * t  # liters per minute
+n = 8000
+dt = 8 / n
+t = (np.arange(n) + 0.5) * dt
+pieces = r(t) * dt
+inflow = pieces[pieces > 0].sum()
+drained = -pieces[pieces < 0].sum()
+print(f"in {inflow:.3f} L, out {drained:.3f} L, net {pieces.sum():.3f} L")
+```
+
+```output
+in 50.000 L, out 18.000 L, net 32.000 L
+```
+
+## Unequal strips
+
+Random edges and random sample points, on the function with a jump. The sums settle near $7$ as
+the widest strip shrinks:
+
+```python title="partition.py" step=integrable colors="S=yellow" check
+rng = np.random.default_rng(0)
+f = lambda x: np.where(x < 2, 1.0, 2.5)
+
+for n in [10, 100, 1000, 10000]:
+    edges = np.sort(np.r_[0, rng.uniform(0, 4, n - 1), 4])
+    dx = np.diff(edges)
+    x_star = edges[:-1] + rng.uniform(0, 1, n) * dx
+    S = np.sum(f(x_star) * dx)
+    print(n, f"widest {dx.max():.4f}", f"S = {S:.4f}")
+```
+
+```output
+10 widest 1.0954 S = 8.3813
+100 widest 0.1929 S = 7.0006
+1000 widest 0.0343 S = 7.0059
+10000 widest 0.0045 S = 6.9999
+```
+
+## Sums of powers
+
+SymPy adds $k$, $k^2$ and $k^3$ symbolically and confirms the closed forms; the staircase and
+the telescoping sum are the proofs:
+
+```python title="sums.py" step=staircase check
+k, n = sp.symbols("k n", integer=True, positive=True)
+for p in [1, 2, 3]:
+    print(p, sp.factor(sp.summation(k**p, (k, 1, n))))
+```
+
+```output
+1 n*(n + 1)/2
+2 n*(n + 1)*(2*n + 1)/6
+3 n**2*(n + 1)**2/4
+```
+
+## The limit of the sums
+
+The right sums of $x$ and $x^2$ on $[0, b]$, simplified and sent to the limit $n \to \infty$:
+
+```python title="limits.py" step=squares check
+b = sp.symbols("b", positive=True)
+S1 = (b / n) ** 2 * sp.summation(k, (k, 1, n))
+S2 = (b / n) ** 3 * sp.summation(k**2, (k, 1, n))
+print(sp.simplify(S2))
+print(sp.limit(S1, n, sp.oo), sp.limit(S2, n, sp.oo))
+```
+
+```output
+b**3*(2*n**2 + 3*n + 1)/(6*n**2)
+b**2/2 b**3/3
+```
+
+## Areas from geometry
+
+SymPy integrates the half circle exactly; the answer is half the area of the disk:
+
+```python title="circle.py" step=geometry check
+x = sp.symbols("x")
+r = sp.symbols("r", positive=True)
+print(sp.integrate(sp.sqrt(r**2 - x**2), (x, -r, r)))
+```
+
+```output
+pi*r**2/2
+```

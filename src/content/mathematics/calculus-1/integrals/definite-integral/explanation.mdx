@@ -1,0 +1,144 @@
+The previous item built the <Term id="definite-integral">definite integral</Term> as the limit of <Term id="riemann-sum">Riemann sums</Term> of a positive
+function. This item says what it means when $f$ is negative, which functions have one, computes
+two integrals exactly from the definition, and collects the rules that the definition gives for
+free.
+
+## Signed area
+
+In $\int_a^b f(x)\,dx$ the function $f$ is the **integrand**. Nothing in the definition asks it to
+be positive. Where $f(x_k^*) < 0$, the term $f(x_k^*)\,\Delta x$ is negative, so the sum subtracts
+that strip. In the limit,
+
+$$
+\int_a^b f(x)\,dx = (\text{area above the axis}) - (\text{area below the axis}),
+$$
+
+a **signed area**. In the drawings the area <C c="teal">above the axis</C> is teal and marked
+$+$; the area <C c="red">below</C> is red and marked $-$. For $f(x) = x - 1$ on $[0, 3]$, the <StepLink step="signed">first step</StepLink> gives $2 - \frac{1}
+{2} = 1.5$.
+
+Signed area is what applications need. Water flows into a tank at $r(t) = 20 - 4t$ liters per
+minute; after $5$ minutes the rate is negative and the tank drains. A strip $r(t_k^*)\,\Delta t$ is
+liters per minute times minutes: the liters that flowed in during that strip, negative when water
+left. The integral is the **net change** of the water:
+
+$$
+\int_0^8 (20 - 4t)\,dt = 50 - 18 = 32 \text{ liters}.
+$$
+
+The <StepLink step="tank">tank step</StepLink> shows both parts. The total that drained is the
+area of the red part, a positive number; it enters the integral with a minus sign.
+
+## Which functions have an integral
+
+The definition does not need equal strips. Take any points $a = x_0 < x_1 < \dots < x_n = b$, any
+sample point $x_k^*$ in each strip, and widths $\Delta x_k = x_{k+1} - x_k$:
+
+$$
+S = \sum_{k=0}^{n-1} f(x_k^*)\,\Delta x_k.
+$$
+
+$f$ is **integrable** on $[a, b]$ when these sums tend to one number as the widest strip shrinks to
+$0$, whatever the strips and sample points. That number is $\int_a^b f(x)\,dx$.
+
+**Theorem.** A function that is continuous on $[a, b]$ is integrable there. So is a bounded
+function with finitely many jumps.
+
+The <StepLink step="integrable">third step</StepLink> uses unequal random strips on a function
+with one jump; press "New strips" for another partition. The proof of the theorem needs the
+completeness of the real numbers (the same fact behind the <Term id="extreme-value-theorem">extreme value theorem</Term>) and belongs to a later analysis
+course.
+
+Not every function is integrable. Let $f(x) = 1$ when $x$ is rational and $0$ when it is not. Every
+strip, however thin, contains both kinds of numbers, so one choice of sample points gives the sum
+$b - a$ and another gives $0$. The sums have no single limit, and $f$ has no Riemann integral. An
+area is not automatic; the definition decides.
+
+## Two exact integrals
+
+The definition can be computed exactly when the sum has a closed form. Take $f(x) = x$ on $[0, b]$,
+$n$ equal strips and right edges: strip $k$ (for $k = 1, \dots, n$) has width $\frac{b}{n}$ and
+height $\frac{kb}{n}$, so
+
+$$
+S_n = \sum_{k=1}^{n} \frac{kb}{n} \cdot \frac{b}{n} = \frac{b^2}{n^2}(1 + 2 + \dots + n).
+$$
+
+**The sum of the first $n$ numbers.** The strips form a <StepLink step="staircase">staircase</StepLink>
+of $1, 2, \dots, n$ squares. A second staircase, turned over, fills the rest of a rectangle of
+$n$ columns and $n + 1$ rows (dashed). So twice the sum is $n(n + 1)$:
+
+$$
+1 + 2 + \dots + n = \frac{n(n + 1)}{2}, \qquad
+S_n = \frac{b^2}{n^2} \cdot \frac{n(n + 1)}{2} = \frac{b^2}{2}\left(1 + \frac{1}{n}\right) \to \frac{b^2}{2}.
+$$
+
+So $\int_0^b x\,dx = \frac{b^2}{2}$, the area of the triangle, as it must be.
+
+**The sum of the first $n$ squares.** For $f(x) = x^2$ the same steps give
+$S_n = \frac{b^3}{n^3}(1^2 + 2^2 + \dots + n^2)$. Expand
+$(k + 1)^3 - k^3 = 3k^2 + 3k + 1$ and add it for $k = 1, \dots, n$. On the left, everything cancels
+except $(n + 1)^3 - 1$; on the right, $3$ times the sum of squares, $3 \cdot \frac{n(n + 1)}{2}$
+and $n$. Solving for the sum of squares:
+
+$$
+1^2 + 2^2 + \dots + n^2 = \frac{n(n + 1)(2n + 1)}{6}.
+$$
+
+Then
+
+$$
+S_n = \frac{b^3}{n^3} \cdot \frac{n(n + 1)(2n + 1)}{6}
+= \frac{b^3}{6}\left(1 + \frac{1}{n}\right)\left(2 + \frac{1}{n}\right) \to \frac{b^3}{3},
+$$
+
+so $\int_0^b x^2\,dx = \frac{b^3}{3}$, the <StepLink step="squares">area under a parabola</StepLink>.
+Archimedes found it with a different argument more than 2000 years ago.
+
+**The sum of the first $n$ cubes** has a picture too. Draw a square of side
+$1 + 2 + \dots + n$ and cut it into L-shaped bands: band $k$ lies between the squares of side
+$T_{k-1}$ and $T_k$, where $T_k = 1 + \dots + k$. Its area is
+$T_k^2 - T_{k-1}^2 = (T_k - T_{k-1})(T_k + T_{k-1}) = k \cdot k^2 = k^3$, since
+$T_k + T_{k-1} = k^2$. So the cubes fill the square:
+
+$$
+1^3 + 2^3 + \dots + n^3 = \left(\frac{n(n + 1)}{2}\right)^2,
+$$
+
+and the same limit gives $\int_0^b x^3\,dx = \frac{b^4}{4}$. The pattern
+$\int_0^b x^p\,dx = \frac{b^{p+1}}{p + 1}$ is no accident: the fundamental theorem, two items
+ahead, explains it and makes these sums unnecessary for computing integrals.
+
+## Rules from the definition
+
+Each rule holds for the sums, so it holds for their limits. Let $f$ and $g$ be integrable.
+
+- **Adding intervals.** For $a < c < b$, the strips of $[a, b]$ (with $c$ as one of the edges)
+  split into those of $[a, c]$ and of $[c, b]$:
+  $\int_a^c f + \int_c^b f = \int_a^b f$. Drag $c$ in the <StepLink step="properties">properties
+  step</StepLink>.
+- **Reversed bounds.** Running from $b$ to $a$, each width is $-\Delta x$, so
+  $\int_b^a f = -\int_a^b f$, and $\int_a^a f = 0$. With this convention the rule for adding
+  intervals holds for $a$, $b$ and $c$ in any order.
+- **Linearity.** $\int_a^b \big(\alpha f(x) + \beta g(x)\big)\,dx = \alpha \int_a^b f(x)\,dx + \beta \int_a^b g(x)\,dx$
+  for constants $\alpha$ and $\beta$, because each sum splits this way and the
+  <Term id="limit-laws">limit laws</Term> do the rest.
+- **Comparison.** If $f(x) \le g(x)$ on $[a, b]$, every sum of $f$ is at most the sum of $g$ with
+  the same strips, so $\int_a^b f \le \int_a^b g$.
+- **Bounds.** If $m \le f(x) \le M$ on $[a, b]$, comparison with the constants gives
+  $m(b - a) \le \int_a^b f(x)\,dx \le M(b - a)$: the area lies between two rectangles, drawn in
+  the <StepLink step="bounds">bounds step</StepLink>. For a continuous $f$, the extreme value
+  theorem says the least value $m$ and the greatest value $M$ exist.
+
+## Areas from geometry
+
+When the region is a shape with a known area, the integral is that area, with signs. The upper
+half of a circle of radius $r$ is $y = \sqrt{r^2 - x^2}$, so the <StepLink step="geometry">last
+step</StepLink> reads
+
+$$
+\int_{-r}^{r} \sqrt{r^2 - x^2}\,dx = \frac{\pi r^2}{2}.
+$$
+
+Triangles and trapezoids handle lines: $\int_{-1}^{2} (x + 1)\,dx$ is a triangle with base $3$ and
+height $3$, so it is $\frac{9}{2}$.

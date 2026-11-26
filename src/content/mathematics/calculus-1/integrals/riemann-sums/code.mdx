@@ -22,6 +22,25 @@ print(S)
 8.167702154416812
 ```
 
+## Sigma notation
+
+The index `k` runs over `0, 1, 2, 3`; each value gives one term $f(x_k)\,\Delta x$, and
+`np.sum` is the sigma:
+
+```python title="sigma.py" step=sigma colors="f=blue terms=yellow" hover="f=f terms=sum" check
+n = 4
+dx = (b - a) / n
+k = np.arange(n)
+terms = f(a + k * dx) * dx  # f(x_k) Δx for k = 0..3
+print(k, terms.round(3))
+print(np.sum(terms))
+```
+
+```output
+[0 1 2 3] [2.042 2.703 2.016 1.136]
+7.897042135309423
+```
+
 ## More strips
 
 `x_star` holds the left edge of every strip, so `f(x_star) * dx` is the array of rectangle areas
@@ -86,4 +105,27 @@ for n in [8, 16, 32, 64]:
 16 +0.06889 +0.000551
 32 +0.03472 +0.000138
 64 +0.01743 +0.000034
+```
+
+## Distance from speedometer readings
+
+Real data comes as samples, not as a formula. Ten readings at the start of each minute give the
+left sum; with the reading at minute 10 as well, `np.trapezoid` joins neighbors with slanted tops.
+Hours are minutes over 60:
+
+```python title="trip.py" step=trip colors="v=blue left=yellow exact=teal" hover="v=f left=sum exact=sum" check
+t = np.arange(11)  # minutes
+v = 90 * (1 - np.exp(-t / 2))  # speedometer, km/h
+dt = 1 / 60  # one minute in hours
+
+left = np.sum(v[:-1] * dt)
+trap = np.trapezoid(v, dx=dt)
+exact = 1.5 * (8 + 2 * np.exp(-5))  # ∫ v dt / 60, by hand
+print(f"left {left:.3f} km, trapezoid {trap:.3f} km")
+print(f"exact {exact:.3f} km")
+```
+
+```output
+left 11.213 km, trapezoid 11.958 km
+exact 12.020 km
 ```

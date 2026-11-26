@@ -1,43 +1,91 @@
-The definite integral $\int_a^b f(x)\,dx$ measures the area between the <Term id="graph-of-function">graph</Term> of $f$ and the
+The definite integral $\int_a^b f(x)\,dx$ measures the area between the <Term id="graph-of-function">graph</Term> of a positive $f$ and the
 $x$-axis from $a$ to $b$. Curved regions have no simple area formula, so we approximate them with
-shapes that do.
+shapes that do: rectangles.
 
-## Strips
+## Strips and sigma notation
 
-Divide $[a, b]$ into $n$ strips of equal width
+Divide $[a, b]$ into $n$ strips of equal width. The edges are
 
 $$
-\Delta x = \frac{b - a}{n}, \qquad x_k = a + k\,\Delta x.
+\Delta x = \frac{b - a}{n}, \qquad x_k = a + k\,\Delta x \quad (k = 0, 1, \dots, n),
 $$
 
-In each strip pick a sample point $x_k^*$ and draw a <C c="yellow">rectangle</C> of height
-$f(x_k^*)$. The Riemann sum adds their areas:
+so $x_0 = a$ and $x_n = b$. Over the strip from $x_k$ to $x_{k+1}$ draw a <C c="yellow">rectangle</C> of height $f(x_k)$. Its area is $f(x_k)\,\Delta x$, and the total is
+written with a capital sigma, the Greek S, for sum:
+
+$$
+S_n = \sum_{k=0}^{n-1} f(x_k)\,\Delta x = f(x_0)\,\Delta x + f(x_1)\,\Delta x + \dots + f(x_{n-1})\,\Delta x.
+$$
+
+The letter under the sigma is the index: it runs through the whole numbers from the bottom value
+to the top value, and each value gives one term. The index is a dummy: $\sum_{k=0}^{3} k^2$ and
+$\sum_{j=0}^{3} j^2$ are the same number, $0 + 1 + 4 + 9 = 14$. In <StepLink step="sigma">the second step</StepLink> the four terms are labeled on their strips.
+
+## Sampling rules
+
+The height of a strip can come from any sample point $x_k^*$ in it, which gives the <Term id="riemann-sum">Riemann sum</Term>
 
 $$
 S_n = \sum_{k=0}^{n-1} f(x_k^*)\,\Delta x.
 $$
 
-## Sampling rules
-
 - **Left**: $x_k^* = x_k$. On a rising stretch of $f$ the rectangles sit below the curve.
 - **Right**: $x_k^* = x_{k+1}$. On a rising stretch they overshoot.
 - **Midpoint**: $x_k^* = \tfrac{1}{2}(x_k + x_{k+1})$. Over- and undershoot inside each strip
   roughly cancel.
-- **Trapezoid**: the top of each strip joins $f(x_k)$ and $f(x_{k+1})$, which is the average of the
-  left and right sums.
+- **Trapezoid**: the top of each strip joins $f(x_k)$ and $f(x_{k+1})$. Its total is the average
+  of the left and right sums, so it is not a rectangle rule, but it tends to the same limit.
 
-For a smooth $f$, the error of the left and right sums shrinks like $1/n$, while the midpoint and
-trapezoid errors shrink like $1/n^2$. Doubling $n$ roughly halves the first and quarters the
-second. Compare the error readout at $n = 8$ and $n = 16$.
+## How fast the error shrinks
 
-## The limit
+The rules differ in how fast their error goes to $0$. If $f'$ is continuous on $[a, b]$, the error
+of the left and right sums is at most a constant times $\frac{1}{n}$. If $f''$ is continuous, the
+error of the midpoint and trapezoid rules is at most a constant times $\frac{1}{n^2}$:
 
-If $f$ is continuous on $[a, b]$, every choice of sample points gives the same limit:
+$$
+\lvert \text{midpoint error} \rvert \le \frac{(b - a)^3 M}{24\,n^2}, \qquad
+\lvert \text{trapezoid error} \rvert \le \frac{(b - a)^3 M}{12\,n^2},
+$$
+
+where $M$ is the largest value of $\lvert f'' \rvert$ on $[a, b]$. In practice, doubling $n$
+roughly halves the left-sum error and quarters the midpoint error; compare the error readout at
+$n = 8$ and $n = 16$. The proofs of these bounds come in Calculus 2, in the unit on numerical
+integration.
+
+## The limit and the notation
+
+If $f$ is continuous on $[a, b]$, every choice of sample points gives the same limit as
+$n \to \infty$, and that limit is the <Term id="definite-integral">definite integral</Term>:
 
 $$
 \int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{k=0}^{n-1} f(x_k^*)\,\Delta x.
 $$
 
-This limit is the definition of the integral. The curve shown is
-$f(x) = 1.2 + 0.8 \sin x + 0.1x$ on $[0.5, 5.5]$, and the <C c="teal">exact area</C> is about
-$7.64$. Open <StepLink step="limit">the last step</StepLink> to watch $n$ grow to $64$.
+The notation is Leibniz's and copies the sum: the integral sign $\int$ is a long S, for sum, the
+pieces $f(x_k^*)\,\Delta x$ become $f(x)\,dx$, and $a$ and $b$ mark where the adding starts and
+stops. Read $\int_a^b f(x)\,dx$ as "add the pieces $f(x)\,dx$ from $a$ to $b$". For now the whole
+expression is one symbol for the limit; the $dx$ names the variable that runs from $a$ to $b$, and
+two items ahead it meets the <Term id="differential">differential</Term> again. The next item
+says which functions have an integral besides continuous ones, and what the area means when $f$ is
+negative.
+
+The curve shown is $f(x) = 1.2 + 0.8 \sin x + 0.1x$ on $[0.5, 5.5]$, and the <C c="teal">exact area</C> is about $7.64$. Open <StepLink step="limit">the limit step</StepLink>
+to watch $n$ grow to $64$.
+
+## Distance from speedometer readings
+
+A car pulls away from a stop, and its speed after $t$ minutes is
+$v(t) = 90\left(1 - e^{-t/2}\right)$ km/h. Someone writes down the speedometer once a minute:
+$0$, $35.4$, $56.9$, $69.9$, $77.8$, $82.6$, $85.5$, $87.3$, $88.4$, $89.0$ km/h. If the speed held
+for the whole minute, each reading times $\frac{1}{60}$ hour is the distance of that minute:
+
+$$
+\text{distance} \approx \sum_{k=0}^{9} v(k) \cdot \frac{1}{60} \approx 11.21\ \text{km}.
+$$
+
+That is a left Riemann sum, and the <StepLink step="trip">last step</StepLink> draws it. The speed
+was rising inside every minute, so the estimate is short: the exact distance is the area under
+$v$, $\frac{1}{60}\int_0^{10} v(t)\,dt \approx 12.02$ km (the $\frac{1}{60}$ turns minutes into
+hours). Readings every half minute give $11.63$ km. The units follow the pieces: km/h times hours
+is km, so the area under a speed graph is a distance. In general the integral carries the units of
+$f(x)$ times the units of $x$.

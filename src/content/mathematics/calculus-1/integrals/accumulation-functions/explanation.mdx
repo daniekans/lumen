@@ -1,0 +1,114 @@
+So far the bounds of an integral were fixed numbers, and the integral was a number. Fix the lower
+end and let the upper end move, and the integral becomes a function. This item studies that
+function and finds the link between integrals and derivatives.
+
+## The area so far
+
+Let $f$ be continuous on an interval that contains $a$. The **accumulation function** of $f$
+from $a$ is
+
+$$
+A(x) = \int_a^x f(t)\,dt,
+$$
+
+the <Term id="signed-area">signed area</Term> under $f$ from $a$ to $x$. In the <StepLink step="area">first step</StepLink> the <C c="blue">graph of $f$</C> is on top and the <C c="green">graph of $A$</C> below, on the same horizontal axis, so each value of $A$ sits under
+the place where its area ends. $A(a) = 0$, since no area has built up yet.
+
+The letter $t$ inside the integral is the **variable of integration**. It runs from $a$ to $x$
+while the area builds up, and it is a dummy, like the index of a sum: $\int_a^x f(t)\,dt$ and
+$\int_a^x f(s)\,ds$ are the same function of $x$. What matters is the bound $x$. Writing
+$\int_a^x f(x)\,dx$ would use one letter for two jobs, so the convention is a second letter.
+
+Units carry over from the pieces $f(t)\,dt$. If $f$ is an inflow in liters per minute and $t$ is
+in minutes, $A(x)$ is in liters: the water that has come in by minute $x$.
+
+## Where A rises and falls
+
+Moving $x$ a little to the right adds a thin strip of height about $f(x)$. Where $f > 0$ that
+strip is positive and $A$ increases; where $f < 0$ it is negative and $A$ <StepLink step="falls">decreases</StepLink>. Where $f$ changes sign from $+$ to $-$, $A$ stops
+rising and starts falling: a local maximum. So the graph of $f$ plays the role a derivative plays:
+its sign is the direction of $A$. The next section shows that this is exactly what it is.
+
+## The fundamental theorem, part 1
+
+**Theorem.** If $f$ is continuous on an interval containing $a$, then $A(x) = \int_a^x f(t)\,dt$
+is differentiable on that interval, and
+
+$$
+A'(x) = f(x).
+$$
+
+**Proof.** Take $h > 0$. By the rule for adding intervals,
+
+$$
+A(x + h) - A(x) = \int_x^{x+h} f(t)\,dt,
+$$
+
+the <StepLink step="strip">strip</StepLink> from $x$ to $x + h$. $f$ is continuous on
+$[x, x + h]$, so by the <Term id="extreme-value-theorem">extreme value theorem</Term> it has a <C c="purple">least value</C> $m_h$ and a <C c="orange">greatest value</C> $M_h$ there. The bounds
+rule of the previous item gives $m_h\,h \le A(x + h) - A(x) \le M_h\,h$, so
+
+$$
+m_h \le \frac{A(x + h) - A(x)}{h} \le M_h.
+$$
+
+Both $m_h$ and $M_h$ are values of $f$ at points of $[x, x + h]$, and those points tend to $x$ as
+$h \to 0$. Since $f$ is continuous, $m_h \to f(x)$ and $M_h \to f(x)$, and the <Term id="squeeze-theorem">squeeze theorem</Term> gives the limit $f(x)$. For $h < 0$ the same
+argument runs on $[x + h, x]$. $\blacksquare$
+
+Two other ways to read the same fact:
+
+- **As a linear approximation.** $A(x + h) - A(x) \approx f(x)\,h$ for small $h$: the strip is
+  almost a rectangle. The best <Term id="linearization">linear approximation</Term> of $A$
+  at $x$ has slope $f(x)$; the dashed line in the strip step is that tangent.
+- **As a differential.** The <Term id="differential">differential</Term> of $A$ is
+  $dA = A'(x)\,dx = f(x)\,dx$: the area of a strip of width $dx$ at height $f(x)$. The pieces
+  $f(x)\,dx$ that the integral adds are the differentials of the accumulated area. This is where
+  the $dx$ of the notation and the $dx$ of differentials meet.
+
+## The conditions matter
+
+If $f$ <StepLink step="jump">jumps</StepLink>, $A$ still exists (a bounded function with
+finitely many jumps is integrable) and is still continuous: $\lvert A(x + h) - A(x) \rvert$ is at
+most $h$ times the largest $\lvert f \rvert$. But at the jump the slope of $A$ changes at once
+from the value on the left to the value on the right: a corner, where $A$ has no derivative.
+Away from the jump, $A' = f$ still holds.
+
+## Moving the lower end
+
+With another lower end $c$, the rule for adding intervals gives
+
+$$
+\int_c^x f(t)\,dt = \int_a^x f(t)\,dt - \int_a^c f(t)\,dt.
+$$
+
+The last integral is a number that does not depend on $x$, so moving the lower end <StepLink step="move-a">shifts the whole graph</StepLink> of $A$ up or down. Every choice of lower
+end gives a function whose derivative is $f$. A function whose derivative is $f$ is called an
+antiderivative of $f$; the next item studies all of them.
+
+## A moving upper end
+
+When the upper end is a function $g(x)$, the integral is the composition $A(g(x))$. If $f$ is
+continuous and $g$ is differentiable, the <Term id="chain-rule">chain rule</Term> and part 1 give
+
+$$
+\frac{d}{dx} \int_a^{g(x)} f(t)\,dt = f(g(x))\,g'(x).
+$$
+
+For $g(x) = x^2$ the area grows at the rate $f(x^2)$ per unit of $t$, and $t = x^2$ moves at
+$2x$ units per unit of $x$, so the <StepLink step="chain">rate</StepLink> is $2x\,f(x^2)$.
+
+## Accumulation in the real world
+
+**A reservoir.** If water flows into a reservoir at $r(t)$ cubic meters per hour (negative when
+more leaves than arrives), the volume at time $x$ is $V(x) = V(0) + \int_0^x r(t)\,dt$. Part 1
+says $V'(x) = r(x)$: the volume changes at the net inflow rate, which is what the inflow rate
+means.
+
+**Cumulative cases.** The outbreak in the item on concavity had $10{,}000$ cases in all, with a
+logistic curve for the total. Here the data arrive as new cases per day, on top in the <StepLink step="cases">last step</StepLink>, and the cumulative cases since day $0$ are their
+accumulation function. Its steepest point is the day with the most new cases, around day $30$.
+
+In Probability the same pattern returns: for a continuous measurement, the probability that it is
+at most $x$ (the cumulative distribution function) is built in the same way, by accumulating a
+density.
