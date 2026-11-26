@@ -13,7 +13,8 @@ reviewed on 2026-10-25, batch 2 (items 5 to 8, each with a code walkthrough) app
 2026-11-07, and batch 3 (items 9 to 12) approved on 2026-11-09 without changes, which closes the
 unit. The Determinants unit plan (below, 9 items) was drafted on 2026-11-19 and approved by the
 owner the same day as drafted; batch 1 (items 1 to 3) was built and approved the same day
-without changes; batch 2 (items 4 to 6) was built and approved the same day without changes; batch 3 (items 7 to 9) and the self-review of the unit were built the same day for review.
+without changes; batch 2 (items 4 to 6) was built and approved the same day without changes; batch 3 (items 7 to 9) and the self-review of the unit were built the same day and
+approved by the owner on 2026-11-26 without changes, which closes the unit.
 
 ## Depth and threads
 
@@ -768,3 +769,7 @@ they are (matrices on the stage in the computing steps, the transformed grid in 
 
 **For the review:** the plane step draws the normal at half its length (the readout gives the true
 vector); the torque step fixes the force at $50$ newtons and keeps the handle along $x$.
+
+**Batch 3 and self-review review (2026-11-26).** Approved as built, without changes. Both points
+above stay as they are (the normal at half length, the fixed force and handle direction). The
+unit is done.
