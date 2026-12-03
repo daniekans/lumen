@@ -35,10 +35,11 @@ Phase 2's task trackers are in [HISTORY.md](HISTORY.md). 2D closed on
 Storage and file formats). Content units continue after it as ongoing work, in the suggested order
 of `LEARNING_PLATFORM.md`, alongside the numbered phases.
 
-**Suggested next session:** the owner's review of Calculus 1: Integrals batch 2 (items 5 to 8,
-built 2026-11-26; what was built and the points for the review are under "Batch 2" in the
-Integrals unit plan, `plans/calculus.md`), then batch 3 (items 9 to 12 and the unit's
-self-review). Batch 1 was approved on 2026-11-26.
+**Suggested next session:** the owner's review of Calculus 1: Integrals batch 3 (items 9 to 12
+and the unit's self-review, built 2026-12-03; what was built and the points for the review are
+under "Batch 3" and "Self-review of the unit" in the Integrals unit plan, `plans/calculus.md`),
+then Probability: Probability foundations, starting with its unit plan for the owner's review
+(`plans/probability.md`). Batches 1 and 2 of Integrals are approved.
 
 ### Phase 3: Explore page
 

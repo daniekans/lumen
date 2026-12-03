@@ -1,0 +1,24 @@
+These problems use the items [Net change and average value](/mathematics/calculus-1/integrals/net-change-and-average-value)
+and [Area between curves](/mathematics/calculus-1/integrals/area-between-curves).
+
+## Net change and average value
+
+- The integral of a rate is a net change: $Q(b) = Q(a) + \int_a^b Q'(t)\,dt$, by the <Term id="net-change-theorem">net change theorem</Term>. Check the units: liters per minute times minutes
+  gives liters, kW times hours gives kWh.
+- Displacement is $\int v\,dt$; distance is $\int \lvert v \rvert\,dt$. For the distance, split
+  the interval where $v$ changes sign and add the parts as positive numbers.
+- The <Term id="average-value">average value</Term> is $\frac{1}{b - a}\int_a^b f(x)\,dx$. Average
+  power is energy divided by time.
+- For the <Term id="mean-value-theorem-for-integrals">mean value theorem for integrals</Term>,
+  find the average first, then solve $f(c) = \bar{f}$ and keep the solutions in $[a, b]$.
+
+## Areas between curves
+
+1. Find where the curves meet: they are the ends of the region, or the places to split it.
+2. Choose the slices. Vertical slices need $y$ as functions of $x$ on top and bottom; horizontal
+   slices need $x$ as functions of $y$ on the right and left. Pick the one where each slice ends
+   on the same two curves.
+3. Integrate top minus bottom (or right minus left) on each piece, so every piece is positive.
+
+The <Term id="gini-coefficient">Gini coefficient</Term> of a <Term id="lorenz-curve">Lorenz
+curve</Term> is $G = 2\int_0^1 \bigl(p - L(p)\bigr)\,dp = 1 - 2\int_0^1 L(p)\,dp$.

@@ -1,0 +1,122 @@
+Rates often arrive as samples: a counter every few minutes, a power meter every second. NumPy
+integrates the samples with `np.trapezoid`; SymPy gives the exact values for the formulas of the
+steps.
+
+## A rate adds up to a net change
+
+Arrivals minus departures at the bike station, sampled every minute. The trapezoid sum of the rate
+from $8$ to $18$ is the change in the count, which the exact count $B$ confirms:
+
+```python title="bikes.py" step=net-change colors="r=blue B=green" check
+import numpy as np
+import sympy as sp
+
+t = sp.symbols("t")
+r = 12 * sp.sin(2 * sp.pi * (t - 6) / 16)  # bikes per hour
+B = 20 + sp.integrate(r, (t, 6, t))  # bikes, 20 at 6:00
+
+ts = np.linspace(8, 18, 601)  # one reading a minute
+rs = 12 * np.sin(2 * np.pi * (ts - 6) / 16)
+print(round(float(np.trapezoid(rs, ts)), 4))
+print(round(float(B.subs(t, 18) - B.subs(t, 8)), 4))
+```
+
+```output
+21.6075
+21.6076
+```
+
+## Displacement and distance
+
+The elevator's velocity is $0$ from $12$ to $16$ s, so two pieces carry the motion. Added with
+their signs they give the displacement; added as absolute values, the distance:
+
+```python title="elevator.py" step=elevator colors="v=blue" check
+up = sp.pi * sp.sin(sp.pi * t / 12)  # 0 to 12 s
+down = -9 * sp.pi / 16 * sp.sin(sp.pi * (t - 16) / 8)  # 16 to 24 s
+rise = sp.integrate(up, (t, 0, 12))
+fall = sp.integrate(down, (t, 16, 24))
+print(rise, fall)
+print(rise + fall)  # displacement, m
+print(sp.Abs(rise) + sp.Abs(fall))  # distance, m
+```
+
+```output
+24 -9
+15
+33
+```
+
+## Energy from power
+
+A power reading every second for a day, in kW. Integrating over hours gives kWh, and the running
+total `np.cumsum` is what the meter shows:
+
+```python title="energy.py" step=energy colors="P=blue E=green" check
+hours = np.linspace(0, 24, 24 * 3600 + 1)
+P = (0.35 + 1.6 * np.exp(-((hours - 7.5) / 1) ** 2)
+     + 2.4 * np.exp(-((hours - 19) / 1.5) ** 2))
+print(round(float(np.trapezoid(P, hours)), 3), "kWh")
+dt = hours[1] - hours[0]
+E = np.concatenate([[0], np.cumsum((P[1:] + P[:-1]) / 2 * dt)])
+print(round(float(E[20 * 3600] - E[0]), 3), "kWh by 20:00")
+```
+
+```output
+17.617 kWh
+15.114 kWh by 20:00
+```
+
+## The average of infinitely many readings
+
+The mean of $n$ equally spaced readings from $6$ to $18$ against the average value
+$\frac{1}{12}\int_6^{18} T\,dt$:
+
+```python title="average.py" step=average colors="T=blue" check
+def T(t):
+    return 14 - 6 * np.cos(2 * np.pi * (t - 3) / 24)
+
+for n in (1, 4, 24, 1000):
+    readings = T(6 + 12 * np.arange(1, n + 1) / n)
+    print(n, round(float(readings.mean()), 4))
+Ts = 14 - 6 * sp.cos(2 * sp.pi * (t - 3) / 24)
+avg = sp.simplify(sp.integrate(Ts, (t, 6, 18)) / 12)
+print(avg, "≈", round(float(avg), 4))
+```
+
+```output
+1 18.2426
+4 17.6213
+24 16.8739
+1000 16.7052
+6*sqrt(2)/pi + 14 ≈ 16.7009
+```
+
+## The mean value theorem for integrals
+
+The times $c$ in $[6, 18]$ where the temperature equals its average there:
+
+```python title="mvt.py" step=mvt colors="T=blue" check
+cs = sp.solveset(sp.Eq(Ts, avg), t, sp.Interval(6, 18))
+print([round(float(c), 3) for c in cs])
+```
+
+```output
+[10.784]
+```
+
+## Average velocity, two ways
+
+The average of $v$ over the whole trip is the slope of the secant of $s$, and `nsolve` finds the
+times where $v$ equals it, starting near each guess:
+
+```python title="secant.py" step=secant colors="v=blue" check
+avg_v = (rise + fall) / 24
+print(avg_v, "m/s")
+print([round(float(sp.nsolve(up - avg_v, t, g)), 3) for g in (1, 11)])
+```
+
+```output
+5/8 m/s
+[0.765, 11.235]
+```

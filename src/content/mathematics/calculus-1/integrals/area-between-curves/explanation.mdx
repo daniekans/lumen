@@ -1,0 +1,112 @@
+The <Term id="definite-integral">definite integral</Term> of $f$ measures the <Term id="signed-area">signed area</Term> between the graph and the $x$-axis. Between two graphs the same
+idea works with a different piece: a slice whose height is the gap between the curves. This item
+builds that integral, and shows how to choose the variable of the slices.
+
+## Slices of height $f - g$
+
+If $f(x) \ge g(x)$ on $[a, b]$ and both are continuous, a thin slice at $x$ reaches from $g(x)$ up
+to $f(x)$. In <Term id="leibniz-notation">Leibniz notation</Term> its area is
+
+$$
+dA = \bigl(f(x) - g(x)\bigr)\,dx,
+$$
+
+and adding the slices gives the area of the region between the graphs:
+
+$$
+A = \int_a^b \bigl(f(x) - g(x)\bigr)\,dx.
+$$
+
+The <StepLink step="slices">first step</StepLink> draws $n$ slices between $f(x) = 4x - x^2$ and
+$g(x) = x$, which meet where $4x - x^2 = x$, at $x = 0$ and $x = 3$. The slices form a <Term id="riemann-sum">Riemann sum</Term> of $f - g$, and their total tends to
+
+$$
+\int_0^3 \bigl(3x - x^2\bigr)\,dx = \left[\frac{3x^2}{2} - \frac{x^3}{3}\right]_0^3 = \frac{27}{2} - 9 = \frac{9}{2}.
+$$
+
+The formula does not care where the $x$-axis is. Each slice's height is a difference of two heights,
+so moving both graphs down by $k$ changes neither the heights nor the area. In <StepLink step="shift">the second step</StepLink>, part of the region falls below the axis, and the integrals
+of $f$ and of $g$ alone change, but their difference stays $\frac{9}{2}$.
+
+## Curves that cross
+
+When the graphs cross, $f - g$ changes sign, and $\int_a^b (f - g)\,dx$ counts the parts where $g$
+is on top as negative. The area is
+
+$$
+A = \int_a^b \lvert f(x) - g(x) \rvert\,dx,
+$$
+
+which in practice means: find the crossings, split $[a, b]$ there, and on each piece integrate the
+top minus the bottom. For $f(x) = \frac{x^3}{4}$ and $g(x) = x$ on $[-2, 2]$, the crossings are
+the solutions of $\frac{x^3}{4} = x$, that is $x = -2, 0, 2$. $f$ is on top on $[-2, 0]$ and $g$ on
+$[0, 2]$:
+
+$$
+A = \int_{-2}^{0} \left(\frac{x^3}{4} - x\right)dx + \int_0^{2} \left(x - \frac{x^3}{4}\right)dx = 1 + 1 = 2,
+$$
+
+while $\int_{-2}^{2} (f - g)\,dx = 0$. <StepLink step="crossing">Switch the integrand</StepLink> to
+see the two pieces as a signed sum and as an area. The same split appeared with velocity in the
+previous item: displacement is $\int v\,dt$, distance is $\int \lvert v \rvert\,dt$.
+
+## Slices in $y$
+
+A region can also be cut by horizontal slices. If it lies between a left curve $x = \ell(y)$ and a
+right curve $x = r(y)$ for $y$ from $c$ to $d$, a slice at height $y$ has length
+$r(y) - \ell(y)$ and thickness $dy$:
+
+$$
+dA = \bigl(r(y) - \ell(y)\bigr)\,dy, \qquad A = \int_c^d \bigl(r(y) - \ell(y)\bigr)\,dy.
+$$
+
+The choice of variable is a choice of slices, and the right one is the one whose slices end on the
+same two curves all the way. The region between $x = y^2$ and $x = y + 2$ shows the difference. Its
+corners are where $y^2 = y + 2$, at $y = -1$ and $y = 2$, the points $(1, -1)$ and $(4, 2)$.
+
+In $x$, the top of every vertical slice is $y = \sqrt{x}$, but the bottom changes at $x = 1$: it
+is $y = -\sqrt{x}$ before and $y = x - 2$ after. So the area <StepLink step="split-x">takes two
+integrals</StepLink>:
+
+$$
+\int_0^1 2\sqrt{x}\,dx + \int_1^4 \bigl(\sqrt{x} - x + 2\bigr)\,dx = \frac{4}{3} + \frac{19}{6} = \frac{9}{2}.
+$$
+
+In $y$, every horizontal slice runs from the parabola to the line, so <StepLink step="slices-y">one
+integral does</StepLink>:
+
+$$
+\int_{-1}^{2} \bigl((y + 2) - y^2\bigr)\,dy = \left[\frac{y^2}{2} + 2y - \frac{y^3}{3}\right]_{-1}^{2} = \frac{10}{3} + \frac{7}{6} = \frac{9}{2}.
+$$
+
+Both are the same area; the variable only changes how it is cut. The curve $x = y^2$ is also
+easier in $y$: as a function of $y$ it is one formula, while in $x$ it is two, $\pm\sqrt{x}$.
+
+## The Lorenz curve and the Gini coefficient
+
+Sort a population by income. The <Term id="lorenz-curve">Lorenz curve</Term> $L(p)$ is the share
+of all income held by the poorest fraction $p$ of people: $L(0) = 0$, $L(1) = 1$, and $L(p) \le p$,
+since the poorest $p$ never hold more than their share. If everyone earns the same, $L(p) = p$,
+the line of equality. The more unequal the incomes, the further the curve sags below it.
+
+The <Term id="gini-coefficient">Gini coefficient</Term> measures that sag as an area between
+curves:
+
+$$
+G = \frac{\text{area between } p \text{ and } L(p)}{\text{area under } p} = 2\int_0^1 \bigl(p - L(p)\bigr)\,dp = 1 - 2\int_0^1 L(p)\,dp.
+$$
+
+It is $0$ for equal incomes and approaches $1$ when one person holds almost everything. National
+income Gini coefficients are usually between about $0.25$ and $0.6$. For the model curve
+$L(p) = p^k$ of the <StepLink step="lorenz">last step</StepLink>,
+
+$$
+G = 1 - \frac{2}{k + 1} = \frac{k - 1}{k + 1},
+$$
+
+so $k = 3$ gives $G = 0.5$, with the poorest half holding $0.5^3 = 12.5\%$ of the income.
+
+The same number appears in machine learning. Sort the cases a classifier scores by its score,
+and compare the share of positives found with the share of cases looked at: the curve and its area
+give a Gini coefficient, equal to $2\,\text{AUC} - 1$, where AUC is the area under the ROC curve.
+Gini impurity, used to split decision trees, is a different quantity with the same name.

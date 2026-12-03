@@ -1,0 +1,129 @@
+A rate tells how fast a quantity changes: bikes per hour, meters per second, kilowatts.
+The <Term id="fundamental-theorem-of-calculus">fundamental theorem</Term> turns the integral of a rate
+into the change of the quantity. This lesson reads that sentence in several settings, and adds the
+average value of a function, with the theorem that says a continuous function reaches it.
+
+## The net change theorem
+
+**Theorem (net change).** If $F'$ is continuous on $[a, b]$, then
+
+$$
+\int_a^b F'(t)\,dt = F(b) - F(a).
+$$
+
+It is part 2 of the fundamental theorem with $f = F'$: $F$ is an <Term id="antiderivative">antiderivative</Term> of its own derivative. What it adds is a way of reading
+integrals. When $F'$ is a rate, the <Term id="signed-area">signed area</Term> under it, in the units
+of rate times time, is the net change of the quantity: what was added minus what was removed.
+
+In the <StepLink step="net-change">first step</StepLink>, $r(t)$ is bikes arriving at a station per
+hour minus bikes leaving, so $r = B'$, where $B(t)$ counts the bikes. The area above the axis is
+bikes added; the area below is bikes taken away. The integral from $a$ to $b$ is the net change
+$B(b) - B(a)$, the rise of the green curve, whatever the count was at $a$. To know the count itself,
+add the <Term id="initial-value">initial value</Term>:
+
+$$
+B(b) = B(a) + \int_a^b r(t)\,dt.
+$$
+
+In <Term id="leibniz-notation">Leibniz notation</Term>, $dB = r(t)\,dt$ is the change in the
+count over a short time $dt$, the <Term id="differential">differential</Term> of $B$. The integral
+$\int_a^b r(t)\,dt$ adds those small changes, and the theorem says they add up to the whole
+change.
+
+## Displacement and distance
+
+For motion along a line with position $s(t)$ and <Term id="velocity">velocity</Term> $v = s'$, the theorem gives the displacement:
+
+$$
+\int_a^b v(t)\,dt = s(b) - s(a).
+$$
+
+When $v$ changes sign, motion backward cancels motion forward. The distance traveled counts every
+meter, which is the integral of the speed $\lvert v \rvert$:
+
+$$
+\text{distance} = \int_a^b \lvert v(t) \rvert\,dt.
+$$
+
+To compute it, split $[a, b]$ where $v$ changes sign and add the absolute values of the parts.
+The <StepLink step="elevator">elevator</StepLink> rises $24$ m (the area above the axis), waits,
+and goes down $9$ m (the area below): its displacement is $24 - 9 = 15$ m and the distance it
+travels is $24 + 9 = 33$ m. The graph of $s$ shows both: it ends $15$ m up, and it went up $24$
+and down $9$ to get there.
+
+## Energy from power
+
+Power is the rate of energy use. A home that draws $P(t)$ kilowatts uses, between $a$ and $b$
+hours,
+
+$$
+\int_a^b P(t)\,dt \ \text{kWh}.
+$$
+
+A kilowatt-hour is literally a kilowatt times an hour, the area of a rectangle on the graph of $P$.
+The electricity meter is the accumulation function $E(t) = \int_0^t P(s)\,ds$, so a bill is $E$
+at the end of the month minus $E$ at the start. In the <StepLink step="energy">third step</StepLink>
+the two peaks (morning and evening) are where $E$ climbs fastest.
+
+## Average value
+
+The mean of $n$ numbers is their sum divided by $n$. For a function on $[a, b]$, take $n$ equally
+spaced readings $f(x_1), \dots, f(x_n)$, with $x_k = a + k\,\Delta x$ and
+$\Delta x = \frac{b - a}{n}$. Since $\frac{1}{n} = \frac{\Delta x}{b - a}$,
+
+$$
+\frac{1}{n}\sum_{k=1}^{n} f(x_k) = \frac{1}{b - a}\sum_{k=1}^{n} f(x_k)\,\Delta x,
+$$
+
+a <Term id="riemann-sum">Riemann sum</Term> divided by $b - a$. For <Term id="integrable">integrable</Term> $f$, the limit as $n \to \infty$ defines the average value:
+
+$$
+\bar{f} = \frac{1}{b - a}\int_a^b f(x)\,dx.
+$$
+
+In the <StepLink step="average">fourth step</StepLink>, the means of more and more temperature
+readings from 6:00 to 18:00 settle on the daytime average,
+$\bar{T} = 14 + \frac{6\sqrt{2}}{\pi} \approx 16.7$°C. Rearranged, $\bar{f}\,(b - a) = \int_a^b f(x)\,dx$: the
+average is the height of the rectangle on $[a, b]$ with the same signed area as $f$ (the dashed
+rectangle). The mean power of the energy step is the same idea: energy divided by time.
+
+## The mean value theorem for integrals
+
+**Theorem (mean value theorem for integrals).** If $f$ is continuous on $[a, b]$, there is a $c$
+in $[a, b]$ with
+
+$$
+f(c) = \frac{1}{b - a}\int_a^b f(x)\,dx, \quad \text{that is,} \quad \int_a^b f(x)\,dx = f(c)\,(b - a).
+$$
+
+**Proof.** By the <Term id="extreme-value-theorem">extreme value theorem</Term>, $f$ has a least
+value $m$ and a greatest value $M$ on $[a, b]$, reached at points $x_m$ and $x_M$. Since
+$m \le f \le M$, the bounds on integrals give
+
+$$
+m\,(b - a) \le \int_a^b f(x)\,dx \le M\,(b - a), \quad \text{so} \quad m \le \bar{f} \le M.
+$$
+
+$f$ is continuous on the interval between $x_m$ and $x_M$ and takes the values $m$ and $M$ at its
+ends. By the <Term id="intermediate-value-theorem">intermediate value theorem</Term>, it takes
+every value between them there, $\bar{f}$ included, at some $c$. $\blacksquare$
+
+The theorem says that $c$ exists, not where it is, and there can be several. In the <StepLink step="mvt">fifth step</StepLink> the temperature crosses its average once or twice, depending on
+$a$ and $b$. Continuity is needed: a function that is $0$ on $[0, 1)$ and $2$ on $[1, 2]$
+has average $1$ on $[0, 2]$ but never equals $1$.
+
+## Two mean value theorems, one $c$
+
+With $v = s'$ continuous, the average of $v$ on $[a, b]$ is
+
+$$
+\frac{1}{b - a}\int_a^b v(t)\,dt = \frac{s(b) - s(a)}{b - a},
+$$
+
+the average velocity, which is the slope of the secant of $s$. A $c$ with $v(c)$ equal to it is a
+point where the tangent of $s$ is parallel to the secant. So, for a function with a continuous
+derivative, the <Term id="mean-value-theorem">mean value theorem</Term> for $s$ and the mean value
+theorem for integrals of $v$ say the same thing. The <StepLink step="secant">last step</StepLink>
+draws both: the dashed level line on $v$ and the dashed secant on $s$.
+
+The next item uses the same pieces, $f(x)\,dx$ added up, for the area between two curves.

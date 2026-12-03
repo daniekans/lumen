@@ -650,10 +650,10 @@ returning one antiderivative without $+ C$, which the text points out).
 | 6   | practice-antiderivatives-and-ftc | practice   | definite-integral, antiderivatives, fundamental-theorem | Riemann sums from a table, sums to limits, signed areas from geometry, properties, antiderivatives, initial value problems (motion), definite integrals, derivatives of accumulation functions, when FTC does not apply (choice), a self-graded proof ($\frac{d}{dx}\int_a^{g(x)} f = f(g(x))\,g'(x)$)                        | built  |
 | 7   | substitution                     | explore    | substitution                                            | The chain rule backward; the $x$-axis mapped onto the $u$-axis, a strip of width $dx$ onto one of width $du = g'(x)\,dx$; new bounds for definite integrals; a $g$ that turns back; odd and even integrands; units changed by $u = 60t$; when no substitution works ($e^{-x^2}$)                                              | built  |
 | 8   | practice-substitution            | practice   | substitution                                            | Indefinite and definite substitution (powers, exponentials, trig, logarithms), choosing $u$, symmetry, units, a self-graded proof (odd integrand on $[-a, a]$ gives $0$)                                                                                                                                                      | built  |
-| 9   | net-change-and-average-value     | lesson     | net-change-and-average                                  | Net change $\int F' = F(b) - F(a)$; displacement against distance $\int \lvert v \rvert$ (the elevator); kWh from kW; average value as the limit of sample means; MVT for integrals proved; temperatures; checks                                                                                                              | idea   |
-| 10  | area-between-curves              | explore    | area-between-curves                                     | Slices $dA = (f - g)\,dx$; curves that cross (split, or signed parts cancel); slices in $y$ for $x = y^2$ and why that variable; the Lorenz curve and the Gini coefficient                                                                                                                                                    | idea   |
-| 11  | practice-applying-integrals      | practice   | net-change-and-average, area-between-curves             | Displacement and distance, net change in context (tanks, energy), average value and the MVT $c$, areas in $x$ and in $y$, crossing curves, a Gini coefficient, a self-graded proof (MVT for integrals)                                                                                                                        | idea   |
-| 12  | checkpoint                       | checkpoint | all                                                     | Generators from items 6, 8 and 11, plus a self-graded proof: FTC part 2 from part 1 (with the MVT corollary)                                                                                                                                                                                                                  | idea   |
+| 9   | net-change-and-average-value     | lesson     | net-change-and-average                                  | Net change $\int F' = F(b) - F(a)$; displacement against distance $\int \lvert v \rvert$ (the elevator); kWh from kW; average value as the limit of sample means; MVT for integrals proved; temperatures; checks                                                                                                              | built  |
+| 10  | area-between-curves              | explore    | area-between-curves                                     | Slices $dA = (f - g)\,dx$; curves that cross (split, or signed parts cancel); slices in $y$ for $x = y^2$ and why that variable; the Lorenz curve and the Gini coefficient                                                                                                                                                    | built  |
+| 11  | practice-applying-integrals      | practice   | net-change-and-average, area-between-curves             | Displacement and distance, net change in context (tanks, energy), average value and the MVT $c$, areas in $x$ and in $y$, crossing curves, a Gini coefficient, a self-graded proof (MVT for integrals)                                                                                                                        | built  |
+| 12  | checkpoint                       | checkpoint | all                                                     | Generators from items 6, 8 and 11, plus a self-graded proof: FTC part 2 from part 1 (with the MVT corollary)                                                                                                                                                                                                                  | built  |
 
 **Batches.** 1: items 1 to 4 (with `sumOfPowers`, `accumulate`, `SignedArea` and the stacked
 graphs). 2: items 5 to 8. 3: items 9 to 12, then the self-review of the whole unit. Each batch is
@@ -696,7 +696,7 @@ item 5 extends the summary with part 2), `antiderivative`, `initial-value`; `rie
 explanation (telescoping, L-shaped bands), not stage pictures; the stage shows the staircase and
 the strips under $x^2$. The stacked graphs of item 3 turn off pan and zoom.
 
-**Batch 2 (built 2026-11-26, for review).** Items 5 to 8; the two items with a stage have a
+**Batch 2 (built 2026-11-26, approved by the owner on 2026-12-03 without changes).** Items 5 to 8; the two items with a stage have a
 `code.mdx` (SymPy and NumPy, outputs from real runs). Library: expression answers take
 `upToConstant` (`src/lib/practice`), so an indefinite integral is accepted with or without
 $+ C$; a $C$ that multiplies $x$ is rejected, and the shown answer ends in $+ C$. Kit: `Strips`
@@ -735,6 +735,55 @@ paragraph.
 **For the review:** the indefinite-integral answers accept any constant, so typing $+ C$ is
 optional (the solution always shows it). In `substitution`, the two boxes share one scale only
 in the steps where areas are compared; `units` and `no-formula` use their own scales.
+
+**Batch 3 (built 2026-12-03, for review).** Items 9 to 12; the two items with a stage have a
+`code.mdx` (SymPy and NumPy, outputs from real runs). No new library or kit pieces: the lesson
+reuses `stackPlotBoxes`, `PlotPanel`, `SignedArea`, `Strips` and `signChanges`; the region in $y$
+is `SignedArea` with a map that swaps the axes. Skills: `net-change-and-average`,
+`area-between-curves`. Terms: `net-change-theorem`, `average-value`,
+`mean-value-theorem-for-integrals`, `lorenz-curve`, `gini-coefficient`.
+
+- `net-change-and-average-value` (lesson, 6 steps, each with a check; a rate on top and its
+  quantity below, as in `accumulation-functions`): `net-change` (bikes at a station, arrivals
+  minus departures, the signed parts labeled with their sizes), `elevator` (up 24 m, a stop, down
+  9 m: displacement 15 m, distance 33 m), `energy` (a home's power in kW and the meter $E(t)$ in
+  kWh), `average` (temperature readings from 6:00 to 18:00, their mean against
+  $\bar{T} = 14 + \frac{6\sqrt{2}}{\pi}$; a full day would give exactly 14 for any $n \ge 2$,
+  which hides the convergence), `mvt` (the points $c$ with $T(c) = \bar{T}$ as $a$ and $b$ move),
+  `secant` (the average of $v$ as the secant slope of $s$, the tangents at $c$ parallel to it: the
+  two mean value theorems name the same $c$). MVT for integrals proved from the extreme and
+  intermediate value theorems, with a jump that shows why continuity is needed.
+- `area-between-curves` (6 steps): `slices` ($4x - x^2$ above $x$, a draggable slice
+  $dA = (f - g)\,dx$), `shift` (both curves moved down, the area stays $\frac{9}{2}$),
+  `crossing` ($\frac{x^3}{4}$ and $x$; a switch between $f - g$, signed total $0$, and
+  $\lvert f - g \rvert$, area $2$), `split-x` and `slices-y` (the region between $x = y^2$ and
+  $x = y + 2$: two integrals in $x$, one in $y$), `lorenz` ($L(p) = p^k$, $G = \frac{k - 1}{k + 1}$).
+  The explanation links Gini to $2\,\text{AUC} - 1$ in ML and says Gini impurity is different.
+- `practice-applying-integrals` (12 generators): displacement and distance, net change (a tank,
+  a battery), energy and average power, average values (polynomial, $\sin$, temperature), the $c$
+  of the MVT for integrals, area between a parabola and a line, area in $y$, curves that cross,
+  choosing the slices (choice), Gini from $p^k$ and from a quadratic, Gini from quintile shares,
+  and a self-graded proof of the MVT for integrals.
+- `checkpoint` (14 problems): six generators from item 6, two from item 8, five from item 11, and
+  a self-graded proof of FTC part 2 from part 1.
+
+**Self-review of the unit (2026-12-03), against the plan and `ADDING_CONTENT.md` section 0.**
+Rules are stated with their conditions throughout (integrability, both parts of the theorem, the
+$\frac{1}{x^2}$ trap, substitution, net change, the MVT for integrals); nothing is taken back
+later. Threads: Leibniz notation runs from $dx$ as $\Delta x$ (item 1) through $dA = f(x)\,dx$,
+the indefinite integral, $du = g'(x)\,dx$, to slices in $x$ and in $y$; limits from the sums
+(items 1, 2) to the squeeze of FTC part 1 and the average as a limit of sample means; linear
+approximation in the error rates (item 1) and FTC as a linearization (item 3). Real scenarios
+are in every exploration and lesson but item 5 (by plan). Three gaps were found and fixed in the
+same batch: item 9 did not read the net change as a sum of differentials ($dB = r(t)\,dt$, now
+in the explanation); practice never asked the learner to choose the variable of the slices (the
+`choose-variable` generator); Gini was practiced only from formulas, not from data (the
+`gini-table` generator, trapezoids over quintile shares, verified by the mean absolute
+difference). No open gaps.
+
+**For the review:** the lesson's `average` and `mvt` steps use 6:00 to 18:00 rather than the full
+day, for the reason above. In `area-between-curves`, the second curve $g$ is orange (blue is
+$f$, teal the area, yellow the slices).
 
 **Review decisions (2026-11-26).** The owner kept every question as drafted: twelve items, the
 legacy `riemann-sums` revised with two added steps, the sum formulas proved in item 2, and the

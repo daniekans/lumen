@@ -1,0 +1,113 @@
+The area between two curves is one integral of a difference, after the crossings are found.
+SymPy finds them with `solve`; NumPy checks the slices.
+
+## Slices between two graphs
+
+The slices of the first step as a midpoint sum of $f - g$, against the exact integral:
+
+```python title="slices.py" step=slices colors="f=blue g=orange" check
+import numpy as np
+import sympy as sp
+
+x, y = sp.symbols("x y")
+f, g = 4 * x - x**2, x
+print(sp.solve(sp.Eq(f, g), x))  # where they meet
+print(sp.integrate(f - g, (x, 0, 3)))
+
+n = 40
+dx = 3 / n
+mids = (np.arange(n) + 0.5) * dx
+print(np.sum((4 * mids - mids**2 - mids) * dx))
+```
+
+```output
+[0, 3]
+9/2
+4.5014062500000005
+```
+
+## The axis does not matter
+
+Shifting both graphs by $k$ changes each integral but not their difference:
+
+```python title="shift.py" step=shift colors="f=blue g=orange" check
+k = sp.symbols("k")
+print(sp.expand(sp.integrate(f + k, (x, 0, 3))))
+print(sp.expand(sp.integrate(g + k, (x, 0, 3))))
+print(sp.integrate((f + k) - (g + k), (x, 0, 3)))
+```
+
+```output
+3*k + 9
+3*k + 9/2
+9/2
+```
+
+## Curves that cross
+
+The signed integral cancels; the area needs the absolute value, or a split at the crossings:
+
+```python title="crossing.py" step=crossing colors="f=blue g=orange" check
+f, g = x**3 / 4, x
+cuts = sp.solve(sp.Eq(f, g), x)
+print(cuts)
+print(sp.integrate(f - g, (x, -2, 2)))
+pieces = [sp.Abs(sp.integrate(f - g, (x, a, b)))
+          for a, b in zip(cuts, cuts[1:])]
+print(pieces, sum(pieces))
+```
+
+```output
+[-2, 0, 2]
+0
+[1, 1] 2
+```
+
+## Slices in x need two formulas
+
+In $x$ the bottom of the region changes at $x = 1$, so the area is two integrals:
+
+```python title="split_x.py" step=split-x check
+A_x = (sp.integrate(2 * sp.sqrt(x), (x, 0, 1))
+       + sp.integrate(sp.sqrt(x) - (x - 2), (x, 1, 4)))
+print(A_x)
+```
+
+```output
+9/2
+```
+
+## Slices in y need one
+
+In $y$ the slices run from $x = y^2$ to $x = y + 2$ all the way:
+
+```python title="slices_y.py" step=slices-y colors="y=yellow" check
+print(sp.solve(sp.Eq(y**2, y + 2), y))  # the corners
+print(sp.integrate((y + 2) - y**2, (y, -1, 2)))
+```
+
+```output
+[-1, 2]
+9/2
+```
+
+## The Gini coefficient
+
+The Gini coefficient of $L(p) = p^k$ in general, and from incomes. With the incomes sorted, the
+Lorenz curve passes through the cumulative shares, and `np.trapezoid` gives the area under it:
+
+```python title="gini.py" step=lorenz check
+p, kk = sp.symbols("p k", positive=True)
+G = sp.simplify(1 - 2 * sp.integrate(p**kk, (p, 0, 1)))
+print(G, G.subs(kk, 3))
+
+incomes = np.sort(np.array([12, 15, 18, 22, 25, 30, 38, 50, 80, 160]))
+shares = np.concatenate([[0], np.cumsum(incomes) / incomes.sum()])
+ps = np.linspace(0, 1, len(shares))
+print(round(1 - 2 * float(np.trapezoid(shares, ps)), 4))
+```
+
+```output
+(k - 1)/(k + 1) 1/2
+0.4444
+```

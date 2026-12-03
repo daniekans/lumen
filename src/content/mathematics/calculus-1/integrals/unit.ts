@@ -2,7 +2,8 @@ import { defineUnit } from '@/catalog/types'
 
 export const unit = defineUnit({
   title: 'Integrals',
-  description: 'Riemann sums, the definite integral, the fundamental theorem and substitution.',
+  description:
+    'Riemann sums, the definite integral, the fundamental theorem, substitution, net change, average value and area between curves.',
   order: 4,
   skills: [
     { id: 'riemann-sums', title: 'Approximating area with Riemann sums' },
@@ -10,6 +11,8 @@ export const unit = defineUnit({
     { id: 'fundamental-theorem', title: 'The fundamental theorem of calculus' },
     { id: 'antiderivatives', title: 'Antiderivatives and initial values' },
     { id: 'substitution', title: 'Integration by substitution' },
+    { id: 'net-change-and-average', title: 'Net change, distance and average value' },
+    { id: 'area-between-curves', title: 'Area between curves, in x and in y' },
   ],
   terms: [
     {
@@ -109,6 +112,46 @@ export const unit = defineUnit({
       summary:
         "The chain rule read backward: with $u = g(x)$ and $du = g'(x)\\,dx$, an integral in $x$ becomes one in $u$. It holds when $g'$ is continuous on $[a, b]$ and $f$ is continuous on the values of $g$; $g$ need not be one-to-one.",
       introducedIn: 'substitution',
+    },
+    {
+      id: 'net-change-theorem',
+      title: 'Net change theorem',
+      tex: "\\int_a^b F'(t)\\,dt = F(b) - F(a)",
+      summary:
+        "The integral of a rate of change over $[a, b]$ is the net change of the quantity, when $F'$ is continuous. Displacement is $\\int_a^b v\\,dt$; distance traveled is $\\int_a^b \\lvert v \\rvert\\,dt$.",
+      introducedIn: 'net-change-and-average-value',
+    },
+    {
+      id: 'average-value',
+      title: 'Average value of a function',
+      tex: '\\bar{f} = \\frac{1}{b - a}\\int_a^b f(x)\\,dx',
+      summary:
+        'The height of the rectangle on $[a, b]$ with the same signed area as $f$: the limit of the mean of $n$ equally spaced samples of $f$ as $n \\to \\infty$, for integrable $f$.',
+      introducedIn: 'net-change-and-average-value',
+    },
+    {
+      id: 'mean-value-theorem-for-integrals',
+      title: 'Mean value theorem for integrals',
+      tex: '\\int_a^b f(x)\\,dx = f(c)(b - a)',
+      summary:
+        'If $f$ is continuous on $[a, b]$, then $f(c)$ equals the average value of $f$ for some $c$ in $[a, b]$. Proved from the extreme value theorem and the intermediate value theorem.',
+      introducedIn: 'net-change-and-average-value',
+    },
+    {
+      id: 'lorenz-curve',
+      title: 'Lorenz curve',
+      tex: 'L(p)',
+      summary:
+        'The share $L(p)$ of all income held by the poorest fraction $p$ of a population, for $p$ from $0$ to $1$. Equal incomes give the line $L(p) = p$; inequality bends the curve below it.',
+      introducedIn: 'area-between-curves',
+    },
+    {
+      id: 'gini-coefficient',
+      title: 'Gini coefficient',
+      tex: 'G = 2\\int_0^1 \\bigl(p - L(p)\\bigr)\\,dp',
+      summary:
+        'Twice the area between the line of equality and the Lorenz curve: $0$ for equal incomes, close to $1$ when one person holds almost everything. In machine learning the same number scores a ranking model ($G = 2\\,\\text{AUC} - 1$); Gini impurity of decision trees is a different quantity.',
+      introducedIn: 'area-between-curves',
     },
   ],
 })
