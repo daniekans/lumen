@@ -44,14 +44,16 @@ unit can be picked out of order.
 16. Linear Algebra: Determinants (done; unit plan approved 2026-11-19 in
     `plans/linear-algebra.md`; batches 1 and 2 approved 2026-11-19; batch 3 and the unit's
     self-review approved 2026-11-26 without changes)
-17. Calculus 1: Integrals (unit plan approved 2026-11-26 as drafted in `plans/calculus.md`;
-    batch 1 (items 1 to 4) approved 2026-11-26; batch 2 (items 5 to 8) approved 2026-12-03;
-    batch 3 (items 9 to 12) and the unit's self-review built 2026-12-03 for the owner's review)
-18. Probability: Probability foundations (unit plan, then batches; batch 1 builds the new kit
-    pieces for simulation on the stage)
+17. Calculus 1: Integrals (done; unit plan approved 2026-11-26 as drafted in `plans/calculus.md`;
+    batch 1 approved 2026-11-26, batch 2 on 2026-12-03, batch 3 and the unit's self-review on
+    2026-12-17 without changes. Calculus 1 is complete)
+18. Probability: Probability foundations (unit plan drafted 2026-12-17 in
+    `plans/probability.md` for the owner's review, with four open questions; then three
+    batches, batch 1 building the kit pieces for simulation on the stage)
 19. Outline Machine Learning (after Probability foundations)
 20. Linear Algebra: Systems and inverses
 21. Probability: Discrete random variables
+22. Calculus 2: Integration techniques (unit plan first, `plans/calculus.md`)
 
 After that, keep alternating Calculus, Linear Algebra and Probability, and outline Machine Learning
 as soon as Linear Algebra and Probability have their first units, then build it. Extend this

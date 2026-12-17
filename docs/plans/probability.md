@@ -7,8 +7,9 @@ Outline, threads and unit plans for Probability and Statistics. Part of
 
 Outline drafted and reviewed on 2026-11-17; approved with the review decisions at the end of the
 outline, then revised the same day at the owner's request: statistics grew from one unit to three
-(Estimation, Hypothesis testing, Linear models), so the named tests are covered. No unit is built. The course starts after Calculus 1 Integrals (owner's decision), with
-the unit plan and first batch of Probability foundations.
+(Estimation, Hypothesis testing, Linear models), so the named tests are covered. No unit is built. The course starts after Calculus 1 Integrals (owner's decision). The
+Probability foundations unit plan (end of this file) was drafted on 2026-12-17 for the owner's
+review.
 
 ## Depth and threads
 
@@ -284,3 +285,185 @@ chain Monte Carlo (Metropolis), for Bayesian ML later. B, S, ML.
    pmf, a running average settles. A "resample" button draws new samples; a seed keeps a run
    reproducible (and shareable in the URL). New kit pieces (`Bars`, a sample stream, a point
    cloud) are expected and built in the first batch that needs them.
+
+## Probability foundations unit plan
+
+Drafted on 2026-12-17 for the owner's review (open questions at the end). Folder
+`src/content/mathematics/probability/probability-foundations/`, and the course itself is new
+(`src/content/mathematics/probability/course.ts`, title "Probability and Statistics", order after
+Linear Algebra). Core unit, 11 items in three batches, as outlined, with two changes put to the
+owner (questions 1 and 2): the birthday problem moves before the counting practice, and that
+practice also covers the rules of item 2.
+
+The thread: a probability is mass spread over the outcomes, drawn as area in a unit square. Events
+are regions; the rules are statements about areas; conditioning keeps only the region $B$ and
+rescales it to area 1; Bayes' theorem reads the same square the other way. Simulation runs beside
+every picture: a seeded stream of random draws whose frequencies settle near the areas, labeled
+as a preview of the law of large numbers (unit 4). Every practice answer is verified by a
+different route: counting answers by brute-force enumeration over small cases, probabilities by
+summing over the enumerated sample space or by exact fractions computed two ways (the formula and
+a tree or table), and the birthday values by the exact product against the generator's formula.
+
+Colors (`docs/DESIGN.md`): the sample space and its cells neutral (grid gray, outline in the
+foreground), event $A$ blue (the main object), event $B$ yellow (the comparison, and in item 6 the
+region kept by conditioning), $A \cap B$ where the two fills overlap, with its own label;
+an exact probability that a step computes teal (the true value); simulated draws as small foreground dots that
+take the event's color when they land in it; the running frequency yellow (an approximation) beside
+a teal dashed line at the exact probability; a false positive or a collision red. Never color
+alone: every region carries its label ($A$, $B$, $A^c$, $A \cap B$).
+
+**Threads.**
+
+- **Mass (D).** Item 1: probability is area, and the square holds total mass 1; unequal outcomes
+  are cells of unequal size (a loaded die), so "favorable over total" is never the definition.
+  Item 2: each rule is an area fact (complement is what is left, inclusion-exclusion removes the
+  overlap counted twice). Item 6: conditioning rescales the mass of $B$ to 1. The bars of a pmf
+  wait for Discrete random variables; this unit has events only.
+- **Updating (B).** Item 6: $P(A \mid B)$ as the share of $B$ that is also $A$. Item 7:
+  independence means learning $B$ does not change the share. Item 8: Bayes' theorem as the same
+  square read from the other side; the odds form, posterior odds = prior odds times the likelihood
+  ratio, and a second test as a second update (stated with its condition: the two results are
+  conditionally independent given the true state). The odds form is the one naive Bayes (Bayesian
+  inference) and logistic regression (Linear models, log odds) use, said so in a sentence.
+- **Sampling (S).** Item 1: darts thrown at the square, the share inside an event settling near
+  its area, labeled as a preview proved in Limit theorems. Item 5: birthdays falling into 365
+  buckets until the first collision. Item 10: Monte Carlo estimates (Monty Hall, the birthday
+  problem, an area under a curve), their spread over many repeated runs, and the rule that four
+  times the draws halves the spread, again labeled as a preview of unit 4. Every simulation is
+  seeded: "New draws" picks a new seed, the seed is in the URL, so a run can be shared, and the
+  code views use `np.random.default_rng(seed)` for the same reason.
+- **Linear approximation (Lin, from `plans/calculus.md`).** Item 5: the exact product
+  $\prod (1 - \frac{i}{N})$ becomes $e^{-n(n-1)/(2N)}$ through $\ln(1 - x) \approx -x$ (the
+  tangent line of $\ln$ at 1), with the error shown on the stage. The rule of thumb
+  $n \approx 1.18\sqrt{N}$ for even odds follows.
+- **Integrals (Lz, light).** Item 1: for darts, the probability of a region is its area, and a
+  region under a curve has area $\int_0^1 f(x)\,dx$. Item 10: darts estimate
+  $\int_0^1 e^{-x^2}\,dx$, the integral `substitution` showed has no elementary antiderivative.
+  This is the only use of integrals in the unit; densities arrive in Continuous random variables.
+- **Leibniz notation.** Nothing new in this unit (no density yet); said here so the thread is
+  not dropped by accident.
+
+**Rules stated with their conditions** (the "statements that must stay true" of the outline, as
+they land in this unit):
+
+- Item 1: a probability model is a sample space, a collection of events and a probability on
+  them. An event is a set of outcomes. When outcomes are continuous, a single outcome has
+  probability 0 and can still happen (the dart lands somewhere); said with the dart.
+- Item 2, the axioms: $P(A) \ge 0$; $P(\Omega) = 1$; for any sequence of pairwise disjoint
+  events, $P(A_1 \cup A_2 \cup \dots) = P(A_1) + P(A_2) + \dots$ (countable additivity, stated
+  so from the start; finite additivity follows). For continuous sample spaces not every subset
+  can be given a probability; the events are a collection closed under complements and countable
+  unions that contains every region one can describe. One sentence, with the note that measure
+  theory makes it precise and is out of scope; nothing later replaces it.
+- Item 2: equally likely outcomes give $P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}$ only
+  when $\Omega$ is finite and every outcome has the same probability. The counterexample on the
+  stage: the 11 sums of two dice are not equally likely (the 36 ordered pairs are).
+- Item 2: the union bound $P(A_1 \cup \dots \cup A_n) \le \sum P(A_i)$, with equality exactly
+  when the overlaps have probability 0. Used in item 5 and, much later, in learning theory.
+- Item 3: $\binom{n}{k} = \frac{n!}{k!\,(n - k)!}$ for $0 \le k \le n$, and $0! = 1$ with its
+  reason (one way to arrange nothing), so the formula covers $k = 0$ and $k = n$.
+- Item 6: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ is defined only when $P(B) > 0$, said in the
+  definition. $P(\cdot \mid B)$ satisfies the axioms, so every rule of item 2 holds for it.
+  $P(A \mid B)$ and $P(B \mid A)$ differ in general (shown with numbers).
+- Item 7: independence is defined by $P(A \cap B) = P(A)\,P(B)$, which also covers $P(B) = 0$;
+  "$P(A \mid B) = P(A)$" is equivalent only when $P(B) > 0$. Disjoint events with positive
+  probabilities are never independent. Mutual independence of three or more events needs every
+  subfamily to multiply, and pairwise independence is not enough (the two coins and "they match").
+  Conditional independence neither implies nor follows from independence (one example each way).
+- Item 8: the law of total probability needs a partition (disjoint events whose union is
+  $\Omega$, each with positive probability where it is conditioned on).
+
+**Real scenarios** (only where they add meaning):
+
+- Item 1: a random row from a table of users. An event is a `WHERE` predicate, union is `OR`,
+  intersection `AND`, complement `NOT`, and De Morgan's laws are the rewrites a query optimizer
+  makes (a data link the owner knows). Dice and darts carry the rest.
+- Item 2: none beyond dice; the axioms are the point. "At least one failure among $n$ jobs" by the
+  complement, as a check.
+- Item 3: the number of join orders of $n$ tables ($n!$ left-deep plans, why optimizers prune), a
+  password space ($62^8$ with replacement, ordered), lottery tickets and committees (unordered),
+  a deck's $52! \approx 2^{225.6}$ shuffles. The binomial theorem's coefficients as the counts of
+  heads, a preview of the binomial distribution.
+- Item 5: hash collisions in a table of $N$ buckets (link to DE `hash-partitioning`): with
+  $N = 2^{32}$, 77,164 keys give even odds; UUIDs (122 random bits) and why collisions are not
+  a practical worry there. 23 people give $P = 0.507$.
+- Item 6: the users table as a two-way table (device by churn), conditional shares read as
+  `GROUP BY` ratios; cards drawn without replacement on a tree.
+- Item 7: replicas that fail independently ($P(\text{both}) = p^2$) and a shared power supply that
+  breaks it: the replicas are conditionally independent given the power, not independent. An
+  alarm with two independent causes for the other direction (explaining away).
+- Item 8: a test for a condition with prevalence 1%, sensitivity 95% and specificity 90%: a
+  positive result means $P = 0.088$ (natural frequencies over 1,000 people, and the area
+  picture), and a second independent positive brings it to $0.477$. A spam filter's word as a
+  second example in the explanation.
+- Item 10: Monty Hall, the birthday problem against its exact value, an area under a curve.
+- Practice and checkpoint: jobs and retries, passwords, hash buckets, replicas, tests, spam,
+  defective parts from two factories; dice, cards and coins where they make the mechanism clearest.
+
+Skills: `events-and-axioms`, `counting`, `birthday-problem`, `conditional-probability`,
+`independence`, `bayes-theorem`, `simulation`. Terms (new; none exist in the glossary yet):
+`sample-space`, `outcome`, `event`, `complement`, `disjoint-events`, `probability-axioms`,
+`inclusion-exclusion`, `union-bound`, `equally-likely-outcomes`, `multiplication-principle`,
+`permutation`, `combination`, `binomial-coefficient`, `pascals-triangle`, `conditional-probability`,
+`multiplication-rule`, `tree-diagram`, `independent-events`, `mutual-independence`,
+`conditional-independence`, `partition`, `law-of-total-probability`, `bayes-theorem`, `prior`,
+`posterior`, `likelihood-ratio`, `odds`, `base-rate`, `monte-carlo`, `seed`. DE terms that exist
+(hash collisions, buckets) are linked rather than repeated; check their ids when writing.
+
+Library and kit. New `src/lib/probability/` with tests: exact counting (`factorial`,
+`permutations`, `combinations` as integers, `BigInt` where they overflow, checked against
+enumeration and Pascal's rule), `birthday(n, N)` (exact product) and its approximation,
+`enumerate` helpers for finite sample spaces (pairs of dice, coin sequences) that practice
+verification uses, and a seeded sampler built on `mulberry32` (`src/lib/math/random.ts`) with
+`runningFrequency`. Kit (the pieces the outline's decision 4 expects, built in batch 1):
+
+- `useSampleStream` (`viz-kit/anim`): draws a seeded stream of samples over time at a speed the
+  learner sets, with pause, "New draws" (new seed) and the seed in the URL through the existing
+  parameter mechanism. Reduced motion shows the final state.
+- `SampleDots` (`math-plot`): the draws as dots on a stage, colored by the event they fall in,
+  thinned to a cap so ten thousand draws stay fast (counts keep every draw).
+- `RunningFrequency`: a small panel plotting the share so far against the number of draws (log
+  scale on the draws axis), with the exact value as a dashed line; built on `SeriesPlot` if it fits.
+- `Bars` (animated heights, for a histogram of estimates) arrives in batch 3 with item 10, the
+  first item that needs it; Discrete random variables reuses it for pmfs.
+- `ProbabilitySquare`: the unit square split into cells or strips (rows and columns of given
+  sizes), with event regions and the conditioning zoom of item 6 (the region $B$ grows to fill
+  the square). Item 8 reuses it.
+
+Every exploration and lesson gets a `code.mdx`: NumPy's `default_rng` for simulation, `math.comb`
+and `itertools` for counting and enumeration, plain fractions (`fractions.Fraction`) for exact
+answers. SciPy is not needed in this unit.
+
+| #   | Item                        | Kind       | Skills                                               | Content                                                                                                                                                                                                                                                                                                                                                                                 | Status  |
+| --- | --------------------------- | ---------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1   | outcomes-and-events         | explore    | events-and-axioms                                    | Two dice as a 6 by 6 grid in the unit square; events as sets of cells; union, intersection, complement and De Morgan as regions and as `WHERE` predicates on a users table; a loaded die (unequal cells: probability is area, not a count); darts at the square, a region's probability is its area, a single point has probability 0; the running frequency (preview of unit 4)        | planned |
+| 2   | axioms-and-rules            | lesson     | events-and-axioms                                    | The three axioms (countable additivity, events as a collection); $P(\varnothing) = 0$, complement, monotonicity, $P \le 1$, inclusion-exclusion for two and three events, the union bound, each derived from the axioms on the square; equally likely outcomes with their condition (sums of two dice as the counterexample); "at least one" by the complement; checks                  | planned |
+| 3   | counting                    | explore    | counting                                             | The multiplication principle as a tree; $n!$ and $k$-permutations; combinations as permutations grouped by order ($k!$ to a group); the four cases of ordered or not, with or without replacement (stars and bars for the last); Pascal's triangle and $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$ as path counts; the binomial theorem; join orders, passwords, $52!$           | planned |
+| 4   | birthday-problem            | explore    | birthday-problem                                     | Birthdays dropping into 365 buckets until a collision (simulated); the exact product by the complement; the union bound $\binom{n}{2}/N$; $e^{-n(n-1)/(2N)}$ from $\ln(1 - x) \approx -x$ and $n \approx 1.18\sqrt{N}$; hash tables with $N = 2^{32}$, UUIDs                                                                                                                            | planned |
+| 5   | practice-rules-and-counting | practice   | events-and-axioms, counting, birthday-problem        | Set operations on events, complements and "at least one", inclusion-exclusion (two and three events, a survey or a table), arrangements, committees, hands of cards, passwords, the four counting cases, probabilities with equally likely outcomes (with the choice whether they are), collisions in $N$ buckets, a self-graded proof (the union bound for two events from the axioms) | planned |
+| 6   | conditional-probability     | explore    | conditional-probability                              | Keeping only $B$ and rescaling it to the whole square; $P(A \mid B)$ defined when $P(B) > 0$; $P(\cdot \mid B)$ obeys the axioms; the multiplication rule and tree diagrams (cards without replacement); the users table as `GROUP BY` shares; $P(A \mid B) \ne P(B \mid A)$                                                                                                            | planned |
+| 7   | independence                | lesson     | independence                                         | $P(A \cap B) = P(A)\,P(B)$ (and the $P(B) > 0$ form); on the square, independent events are a strip crossing a strip; independent is not disjoint; pairwise against mutual (two coins, "they match"); conditional independence both ways (replicas and a shared power supply, an alarm with two causes); complements of independent events are independent; checks                      | planned |
+| 8   | bayes-theorem               | explore    | bayes-theorem                                        | The law of total probability over a partition; Bayes as reading the square the other way; the rare condition with 1,000 people and as areas (0.088); prior, likelihood, posterior; the odds form with the likelihood ratio; a second test as a second update (0.477, conditional independence stated); base-rate neglect                                                                | planned |
+| 9   | practice-conditional-bayes  | practice   | conditional-probability, independence, bayes-theorem | Conditional probabilities from two-way tables and trees, the multiplication rule, independence checks (from a table, from a description; choice), pairwise against mutual, total probability (two factories), Bayes in context (tests, spam, defects), odds and likelihood ratios, a self-graded proof ($A$, $B$ independent implies $A$, $B^c$ independent)                            | planned |
+| 10  | simulation                  | lesson     | simulation                                           | Estimating a probability by the share of seeded draws; Monty Hall simulated, then solved with a tree; the birthday problem against its exact value; darts under $e^{-x^2}$ to estimate an integral; the spread of estimates over many runs as a histogram (`Bars`), and four times the draws halving it (preview of unit 4); seeds and reproducibility; checks                          | planned |
+| 11  | checkpoint                  | checkpoint | all                                                  | Generators from items 5 and 9, plus a self-graded proof: inclusion-exclusion for two events from the axioms                                                                                                                                                                                                                                                                             | planned |
+
+**Batches.** 1: items 1 to 4, with the course folder, `src/lib/probability/`, `useSampleStream`,
+`SampleDots`, `RunningFrequency` and `ProbabilitySquare`. 2: items 5 to 8. 3: items 9 to 11
+with `Bars`, then the self-review of the whole unit. Each batch is one session.
+
+**Open questions for the review** (recommendations first; the owner decides):
+
+1. **Order: the birthday problem before the counting practice.** The outline had counting
+   (3), its practice (4), then birthdays (5). Moving birthdays to 4 lets the practice include
+   collision problems, and the birthday product uses the counting just learned. Recommended: move.
+2. **The first practice covers the rules too.** The outline's `practice-counting` practiced only
+   counting, so the axioms and inclusion-exclusion of item 2 had no practice before the
+   checkpoint. Renamed `practice-rules-and-counting`, covering both. Recommended: as drafted. The
+   alternative is a twelfth item, a separate practice after item 2.
+3. **Events as `WHERE` predicates.** Item 1 and item 6 use a users table (filters, `GROUP BY`
+   shares) beside dice, because the owner reads predicates fluently and the mapping is exact.
+   Recommended: keep. The alternative is dice, cards and darts only.
+4. **The course's place in the sidebar and home page.** Probability and Statistics becomes the
+   fourth mathematics course after Pre-calculus, Calculus 1 and Linear Algebra (Complex numbers
+   keeps its place). Recommended: after Linear Algebra.

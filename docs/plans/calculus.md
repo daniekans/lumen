@@ -736,7 +736,7 @@ paragraph.
 optional (the solution always shows it). In `substitution`, the two boxes share one scale only
 in the steps where areas are compared; `units` and `no-formula` use their own scales.
 
-**Batch 3 (built 2026-12-03, for review).** Items 9 to 12; the two items with a stage have a
+**Batch 3 (built 2026-12-03, approved by the owner on 2026-12-17 without changes, with the self-review; unit done).** Items 9 to 12; the two items with a stage have a
 `code.mdx` (SymPy and NumPy, outputs from real runs). No new library or kit pieces: the lesson
 reuses `stackPlotBoxes`, `PlotPanel`, `SignedArea`, `Strips` and `signChanges`; the region in $y$
 is `SignedArea` with a map that swaps the axes. Skills: `net-change-and-average`,
